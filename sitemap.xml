@@ -1,12 +1,6 @@
 
-<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-    <url>
-        <loc>https://tigohost.my.id/</loc>
-        <priority>1.0</priority>
-    </url>
-
+    <url><loc>https://tigohost.my.id/</loc><priority>1.0</priority></url>
     <url><loc>https://tigohost.my.id/about.html</loc></url>
     <url><loc>https://tigohost.my.id/app.tigohost.html</loc></url>
     <url><loc>https://tigohost.my.id/cara_deposit_akun_host.html</loc></url>
@@ -39,9 +33,7 @@
     <url><loc>https://tigohost.my.id/tentang-topup.html</loc></url>
     <url><loc>https://tigohost.my.id/terms.html</loc></url>
     <url><loc>https://tigohost.my.id/welcome-home.html</loc></url>
-
     <url><loc>https://tigohost.my.id/site/beranda.html</loc></url>
     <url><loc>https://tigohost.my.id/site/dating_apps.html</loc></url>
     <url><loc>https://tigohost.my.id/site/halaman_menu_coin.html</loc></url>
-
 </urlset>
