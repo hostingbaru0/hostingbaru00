@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verifikasi Pembayaran</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+background:#ffffff;
+padding-top:65px;
+font-family:'Poppins', sans-serif;
+
+}
+
+/* HEADER */
+
+.header{
+position:fixed;
+top:0;
+left:0;
+right:0;
+height:60px;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+.back-btn{
+position:absolute;
+left:15px;
+font-size:18px;
+cursor:pointer;
+color:#222;
+}
+
+.header-title{
+font-size:16px;
+font-weight:600;
+color:#111;
+}
+
+/* FORM */
+
+.container{
+padding:15px;
+}
+
+.form-box{
+background:#fff;
+border-radius:18px;
+padding:18px;
+box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.label{
+font-size:13px;
+font-weight:600;
+margin-bottom:8px;
+color:#333;
+display:block;
+}
+
+.input{
+width:100%;
+height:48px;
+border:1px solid #ddd;
+border-radius:12px;
+padding:0 14px;
+font-size:14px;
+outline:none;
+margin-bottom:15px;
+background:#e5e5e5;
+}
+
+.input:focus{
+border-color:#3498db;
+}
+
+.textarea{
+width:100%;
+min-height:100px;
+border:1px solid #ddd;
+border-radius:12px;
+padding:12px;
+font-size:14px;
+resize:none;
+outline:none;
+margin-bottom:15px;
+}
+
+.textarea:focus{
+border-color:#3498db;
+}
+
+/* BANK */
+
+.bank-title{
+font-size:13px;
+font-weight:600;
+margin-bottom:10px;
+color:#333;
+}
+
+.bank-list{
+display:flex;
+flex-direction:column;
+gap:10px;
+margin-bottom:20px;
+}
+
+.bank-item{
+display:flex;
+align-items:center;
+gap:12px;
+padding:12px;
+border:1px solid #e5e5e5;
+border-radius:12px;
+cursor:pointer;
+background:#fff;
+transition:.2s;
+}
+
+.bank-item.active{
+border:2px solid #2ecc71;
+background:#f4fff7;
+}
+
+.bank-item img{
+width:34px;
+height:34px;
+object-fit:contain;
+}
+
+.bank-name{
+font-size:14px;
+font-weight:500;
+color:#222;
+}
+
+/* BUTTON */
+
+.pay-btn{
+width:100%;
+height:52px;
+border:none;
+border-radius:14px;
+background:#8100ff;
+color:#fff;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+}
+
+.pay-btn:active{
+transform:scale(.98);
+}
+
+/* INFO */
+
+.info-box{
+background:#fffbea;
+border:1px solid #ffe58f;
+padding:12px;
+border-radius:12px;
+margin-bottom:18px;
+font-size:13px;
+line-height:1.5;
+color:#8c6d1f;
+}
+
+
+
+
+.bank-maintenance{
+  margin-top:5px;
+  font-size:11px;
+  color:red;
+  font-weight:600;
+}
+
+.bank-item.active{
+  border:2px solid #2ecc71;
+  background:#f5fff7;
+}
+
+
+.bank-dropdown{
+  position:relative;
+  width:100%;
+}
+
+.selected-bank{
+  width:100%;
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:12px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  margin-bottom: 20px;
+}
+
+.selected-bank img{
+  width:28px;
+  height:28px;
+  object-fit:contain;
+}
+
+.selected-bank span{
+  flex:1;
+  font-size:14px;
+}
+
+.selected-bank i{
+  color:#666;
+}
+
+.dropdown-list{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 5px 20px rgba(0,0,0,.15);
+  z-index:999;
+  margin-top:5px;
+  max-height:300px;
+  overflow-y:auto;
+}
+
+.dropdown-item{
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  border-bottom:1px solid #f1f1f1;
+}
+
+.dropdown-item:last-child{
+  border-bottom:none;
+}
+
+.dropdown-item:hover{
+  background:#f7f7f7;
+}
+
+.dropdown-item img{
+  width:28px;
+  height:28px;
+  object-fit:contain;
+}
+
+.dropdown-item span{
+  font-size:14px;
+}
+
+.bank-maintenance{
+  margin-left:auto;
+  color:red;
+  font-size:11px;
+  font-weight:600;
+}
+
+.dropdown-item.active{
+  background:#eefaf0;
+}
+
+.selected-bank.active{
+  border-color:#2ecc71;
+  margin-bottom: 20px;
+}
+
+
+
+
+
+
+.profile-box{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+  padding-bottom:10px;
+  border-bottom:1px solid #eee;
+}
+
+.avatar-user{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #ddd;
+}
+
+.profile-text{
+  font-size:14px;
+}
+
+
+
+.info-top{
+  background:#fff;
+  margin:12px;
+  padding:12px;
+  border-radius:10px;
+  font-size:14px;
+}
+
+.profile-box{
+  margin-bottom:10px;
+  padding-bottom:10px;
+  border-bottom:1px solid #eee;
+}
+
+.deposit-text{
+  margin-top:6px;
+  font-size:13px;
+  color:#333;
+}
+
+
+#infoApp{
+  display:inline-block;
+  padding:5px 6px;
+  border-radius:6px;
+  font-weight:600;
+  font-size:11px;
+  color:#fff;
+  background:#c948f6;
+  line-height:1;
+}
+
+
+
+/* =====================================
+   HISTORY PEMBAYARAN - BANKING STYLE
+===================================== */
+
+.history-btn {
+    position: absolute;
+    right: 17px;
+    top: 12px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+#v99popupHistory {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #f4f6fa;
+    z-index: 99999;
+    overflow-y: auto;
+}
+
+.v99-history-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    background: #fff;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.v99-history-back {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.v99-history-heading {
+    flex: 1;
+}
+
+.v99-history-heading strong {
+    display: block;
+    font-size: 16px;
+    color: #172033;
+    font-weight: 700;
+}
+
+.v99-history-heading small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+#v99popupHistoryList {
+    padding: 16px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.v99-history-summary {
+    padding: 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #141414, #626262);
+    color: white;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(30, 64, 110, .13);
+}
+
+.v99-history-summary small {
+    font-size: 12px;
+    opacity: .8;
+}
+
+.v99-history-summary strong {
+    display: block;
+    font-size: 23px;
+    margin-top: 5px;
+    font-weight: 700;
+}
+
+.v99-history-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    margin: 20px 0 12px;
+}
+
+.v99-history-card {
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: .2s;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+}
+
+.v99-history-card:active {
+    transform: scale(.985);
+}
+
+.v99-history-card-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.v99-history-bank-logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    padding: 6px;
+    object-fit: contain;
+    background: #f5f7fa;
+    border: 1px solid #edf0f4;
+}
+
+.v99-history-bank-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.v99-history-bank-info strong {
+    display: block;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.v99-history-bank-info small {
+    display: block;
+    color: #94a3b8;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.v99-history-status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.v99-status-pending {
+    background: #fff7e6;
+    color: #d97706;
+}
+
+.v99-status-success {
+    background: #e9f9ef;
+    color: #16a34a;
+}
+
+.v99-status-failed {
+    background: #fff0f0;
+    color: #dc2626;
+}
+
+.v99-status-expired {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.v99-history-divider {
+    height: 1px;
+    background: #f1f3f6;
+    margin: 14px 0;
+}
+
+.v99-history-amount {
+    font-size: 19px;
+    font-weight: 700;
+    color: #172033;
+}
+
+.v99-history-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.v99-history-date {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.v99-history-detail {
+    color: #7b7b7b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.v99-history-empty {
+    background: white;
+    border-radius: 16px;
+    padding: 35px 20px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    border: 1px solid #edf0f5;
+}
+
+.v99-history-empty i {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 12px;
+    color: #cbd5e1;
+}
+
+.bank-text{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.bank-name{
+  font-weight:600;
+}
+
+
+
+
+
+
+.bank-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bank-info-btn {
+    border: none;
+    background: transparent;
+    color: #ef4444;
+    font-size: 21px;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .2s ease;
+}
+
+.bank-info-btn:hover {
+    transform: scale(1.12);
+}
+
+.bank-info-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(15, 23, 42, .58);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.bank-info-overlay.active {
+    display: flex;
+}
+
+.bank-info-modal {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 26px 22px 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+    animation: bankPopupIn .25s ease;
+}
+
+@keyframes bankPopupIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.bank-info-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #f3f4f6;
+    color: #6b7280;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.bank-info-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #fff1f2;
+    color: #ef4444;
+    font-size: 25px;
+    margin-bottom: 17px;
+}
+
+.bank-info-modal h3 {
+    margin: 0 0 10px;
+    color: #111827;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.bank-info-modal p {
+    margin: 0 0 16px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.bank-info-example {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #fee2e2;
+    background: #fff7f7;
+    border-radius: 14px;
+    margin-bottom: 16px;
+}
+
+.bank-info-example > i {
+    color: #ef4444;
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.bank-info-example strong,
+.bank-info-example span {
+    display: block;
+}
+
+.bank-info-example strong {
+    font-size: 13px;
+    color: #1f2937;
+    margin-bottom: 6px;
+}
+
+.bank-info-example span {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #64748b;
+}
+
+.bank-info-modal .bank-info-note {
+    font-size: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.bank-info-note i {
+    color: #16a34a;
+    margin-top: 3px;
+}
+
+.bank-info-understand {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    background: #8100ff;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bank-info-understand:hover {
+    background: #898989;
+}
+
+
+.bank-info-btn {
+    position: relative;
+}
+
+.bank-info-btn::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(239, 68, 68, .45);
+    border-radius: 50%;
+    animation: bankInfoRipple 1.8s ease-out infinite;
+}
+
+@keyframes bankInfoRipple {
+    0% {
+        transform: scale(.7);
+        opacity: .9;
+    }
+
+    100% {
+        transform: scale(1.7);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+
+<div id="v99popupHistory">
+
+    <div class="v99-history-header">
+
+        <button class="v99-history-back"
+                onclick="closeV99History()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="v99-history-heading">
+            <strong>History Pembayaran</strong>
+            <small>Riwayat transaksi akun Anda</small>
+        </div>
+
+        <i class="fa-solid fa-clock-rotate-left"
+           style="font-size:19px;color:#2563a6;">
+        </i>
+
+    </div>
+
+    <div id="v99popupHistoryList">
+        Loading...
+    </div>
+
+</div>
+
+
+
+
+<div id="confirmPopup" style="
+display:none;
+position:fixed;
+top:0;left:0;right:0;bottom:0;
+background:rgba(0,0,0,.5);
+justify-content:center;
+align-items:center;
+z-index:9999;
+">
+
+<div style="background:#fff;width:280px;padding:20px;border-radius:12px;text-align:center;">
+
+<img src="ic_launcher_circle.png" style="width:60px;margin-bottom:10px;">
+
+<div style="font-weight:600;margin-bottom:10px;">
+Anda akan melakukan Pembayaran sebesar
+</div>
+
+<div id="confirmAmount" style="font-size:18px;font-weight:700;color:#8e44ad;margin-bottom:10px;">
+Rp 
+</div>
+
+<div style="font-size:13px;margin-bottom:15px;">
+Silakan konfirmasi sekarang
+</div>
+
+<div style="display:flex;gap:10px;">
+
+<button id="cancelBtn" style="flex:1;padding:10px; border-radius: 50px;">Kembali</button>
+
+<button id="okBtn" style="flex:1; border-radius: 50px; padding:10px;background:#8e44ad;color:#fff;border:none;">
+Konfirmasi
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+
+
+
+<!-- HEADER -->
+<div class="header">
+
+  <div class="back-btn" onclick="history.back()">
+    <i class="fa fa-chevron-left"></i>
+  </div>
+
+  <div class="header-title">
+    Verifikasi Pembayaran
+  </div>
+
+  <!-- ICON HISTORY -->
+  <div class="history-btn" onclick="openV99History()">
+    <i class="fa fa-history"></i>
+  </div>
+
+</div>
+
+
+
+
+
+<div class="info-top">
+
+  <div class="profile-box">
+
+    <img id="userFoto" class="avatar-user" src="ic_launcher_circle.png">
+
+    <div class="profile-text">
+      <div><span id="infoNama">-</span></div>
+      <div>By aplikasi: <span id="infoApp">-</span></div>
+    </div>
+
+  </div>
+
+  <div class="deposit-box">
+    <div id="minimalInfo"></div>
+
+    <div class="deposit-text">
+      Nominal deposit verifikasi pada akun anda adalah
+      <b>Rp <span id="depositMinText">0</span></b>
+    </div>
+  </div>
+
+</div>
+
+
+
+<div class="container">
+
+
+<div class="info-box">
+Deposit ini hanya sebagai syarat aktivasi akun. Dana yang Anda depositkan akan masuk ke saldo host Anda dan dapat ditarik kembali ketika akun anda sudah aktif. 
+<a href="#" id="csWa" class="cs-link">Layanan Pelanggan</a>
+
+</div>
+
+<div class="form-box">
+
+
+
+
+  
+
+
+<div class="bank-title">
+    <span>Pilih Bank / E-Wallet</span>
+
+    <button type="button"
+            class="bank-info-btn"
+            onclick="toggleBankInfo()"
+            aria-label="Informasi pembayaran">
+        <i class="fa-solid fa-circle-exclamation"></i>
+    </button>
+</div>
+
+<div class="bank-info-overlay" id="bankInfoPopup"
+     onclick="if(event.target === this) toggleBankInfo()">
+
+    <div class="bank-info-modal">
+        <button type="button"
+                class="bank-info-close"
+                onclick="toggleBankInfo()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="bank-info-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+
+        <h3>Informasi Pembayaran</h3>
+
+        <p>
+            Silakan pilih bank atau e-wallet yang akan Anda gunakan
+            untuk melakukan pembayaran.
+        </p>
+
+        <div class="bank-info-example">
+            <i class="fa-solid fa-building-columns"></i>
+            <div>
+                <strong>Contoh: Memilih BRI</strong>
+                <span>
+                    Jika Anda memilih BRI, pembayaran nantinya
+                    dilakukan dari rekening BRI Anda ke rekening
+                    tujuan BRI kami.
+                </span>
+            </div>
+        </div>
+
+        <p class="bank-info-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            Pastikan bank atau e-wallet yang dipilih sesuai dengan
+            metode pembayaran yang akan Anda gunakan.
+        </p>
+
+        <button type="button"
+                class="bank-info-understand"
+                onclick="toggleBankInfo()">
+            Saya Mengerti
+        </button>
+    </div>
+</div>
+
+
+<div class="bank-dropdown">
+
+  <div
+  id="selectedBank"
+  class="selected-bank">
+
+    <img
+    id="selectedLogo"
+    src="assets/images/Cards.webp"
+    alt="logo">
+
+    <span>
+      Pilih Bank / E-Wallet
+    </span>
+
+    <i class="fa fa-chevron-down"></i>
+
+  </div>
+
+  <div
+  id="bankDropdownList"
+  class="dropdown-list">
+  </div>
+
+</div>
+
+
+
+
+<label class="label">
+Nama Rekening (Anda)
+</label>
+
+<input
+type="text"
+id="namaRekening"
+class="input"
+placeholder="">
+
+<label class="label">
+Nomor Rekening (Anda)
+</label>
+
+<input
+type="text"
+id="nomorRekening"
+class="input"
+placeholder="">
+
+<label class="label">
+Jumlah Pembayaran
+</label>
+
+<input
+type="number"
+id="jumlahPembayaran"
+class="input"
+placeholder="">
+
+
+
+
+
+
+
+<label class="label">
+Catatan (Opsional)
+</label>
+
+<textarea
+id="catatan"
+class="textarea"
+placeholder="Tambahkan catatan jika diperlukan..."></textarea>
+
+
+
+<button
+class="pay-btn"
+id="btnBayar">
+
+Bayar Sekarang
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+getDatabase,
+ref,
+get,
+push,
+set,
+update
+}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+/* ================= FIREBASE ================= */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+  authDomain: "users-96dc5.firebaseapp.com",
+  databaseURL: "https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "users-96dc5",
+  storageBucket: "users-96dc5.firebasestorage.app",
+  messagingSenderId: "483322415863",
+  appId: "1:483322415863:web:1397a8f2e808e66ad9e1f2"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+/* ================= LOGIN CHECK ================= */
+
+const login =
+JSON.parse(
+localStorage.getItem("user")
+);
+
+if(!login){
+
+  window.location.replace(
+    "Login.html"
+  );
+
+}
+
+
+
+
+function updateLastActive(page = "Verifikasi") {
+
+  const login = JSON.parse(localStorage.getItem("user"));
+  if (!login?.userId) return;
+
+  update(ref(db, "users2/" + login.userId), {
+    lastActive: Date.now(),
+    currentPage: page
+  });
+
+}
+
+["click", "touchstart", "keydown"].forEach(evt => {
+  document.addEventListener(evt, () => {
+    updateLastActive("Verifikasi");
+  }, { passive: true });
+});
+updateLastActive("Verifikasi");
+
+
+
+
+/* ================= USER LOGIN ================= */
+
+let userData = null;
+
+async function loadUser(){
+
+  const snap = await get(
+    ref(
+      db,
+      "users2/" + login.userId
+    )
+  );
+
+  if(!snap.exists()){
+
+    alert("Data user tidak ditemukan");
+
+    return;
+  }
+
+  userData = snap.val();
+
+}
+
+await loadUser();
+
+
+
+
+let minimalDeposit = 0;
+
+async function loadSetting(){
+
+  const snap = await get(
+    ref(db,"SETTING_APP")
+  );
+
+  if(!snap.exists()) return;
+
+  minimalDeposit =
+  Number(
+    snap.val().minimalDeposit || 0
+  );
+
+}
+
+
+
+await loadSetting();
+
+
+
+
+
+document.getElementById("infoNama").innerText =
+  userData.nama || "-";
+
+document.getElementById("infoApp").innerText =
+  userData.appName || "-";
+
+document.getElementById("depositMinText").innerText =
+  minimalDeposit.toLocaleString("id-ID");
+
+// FOTO PROFIL
+document.getElementById("userFoto").src =
+  userData.profil || "default.png";
+
+
+
+let waNumber = "";
+
+async function loadSettingApp(){
+
+  const snap = await get(ref(db, "SETTING_APP"));
+
+  if(!snap.exists()) return;
+
+  const data = snap.val();
+
+  waNumber = data.waLayanan || ""; // dummy fallback
+
+  document.getElementById("csWa").onclick = function(e){
+    e.preventDefault();
+
+    const text =
+      "Halo Layanan kemanusiaan, saya butuh bantuan layanan pelanggan.";
+
+    window.location.href =
+      `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+  };
+}
+
+await loadSettingApp();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+document.getElementById(
+  "minimalInfo"
+).innerHTML =
+
+`Minimal Deposit:
+<b>
+Rp ${minimalDeposit.toLocaleString("id-ID")}
+</b>`;
+
+/* ================= PILIH BANK ================= */
+
+
+
+
+let selectedBankLogo = "";
+let selectedBank = "";
+let selectedBankKey = "";
+let selectedBankData = null;
+
+const selected =
+document.getElementById(
+  "selectedBank"
+);
+
+const list =
+document.getElementById(
+  "bankDropdownList"
+);
+
+selected.onclick = () => {
+
+  list.style.display =
+  list.style.display === "block"
+  ? "none"
+  : "block";
+
+};
+
+async function loadBankEwallet(){
+
+  const snap = await get(
+    ref(db,"BANK_EWALLET")
+  );
+
+  if(!snap.exists()) return;
+
+  const data = snap.val();
+
+  list.innerHTML = "";
+
+  Object.keys(data).forEach(key => {
+
+    const bank = data[key];
+
+    const item =
+    document.createElement("div");
+
+    item.className =
+    "dropdown-item";
+
+item.innerHTML = `
+  <img
+  src="${bank.logo}"
+  onerror="this.src='bank-default.png'">
+
+  <div class="bank-text">
+    <span class="bank-name">
+      ${bank.namaBank}
+    </span>
+
+    <small class="bank-rekening">
+      ${bank.namaRekening || "-"}
+    </small>
+  </div>
+
+  ${
+    bank.maintenance
+    ?
+    `<div class="bank-maintenance">
+      Maintenance
+    </div>`
+    :
+    ``
+  }
+`;
+
+    // disable jika maintenance
+    if(bank.maintenance){
+
+      item.style.opacity = ".5";
+      item.style.pointerEvents = "none";
+
+    }
+
+ item.onclick = () => {
+
+    document.querySelectorAll(".dropdown-item")
+    .forEach(el => el.classList.remove("active"));
+
+    item.classList.add("active");
+
+    // Nama bank
+    selectedBank = bank.namaBank || "";
+
+    // KEY ASLI FIREBASE
+    selectedBankKey = key;
+
+    // Simpan seluruh data bank
+    selectedBankData = {
+        namaBank: bank.namaBank || "",
+        logo: bank.logo || "",
+        namaRekening: bank.namaRekening || "",
+        noRekening: bank.noRekening || "",
+        maintenance: bank.maintenance === true
+    };
+
+    selectedBankLogo = bank.logo || "";
+
+    document.getElementById("selectedLogo").src =
+        bank.logo || "bank-default.png";
+
+    selected.querySelector("span").innerText =
+        bank.namaBank || "Bank";
+
+    selected.classList.add("active");
+
+    list.style.display = "none";
+};
+
+    list.appendChild(item);
+
+  });
+
+}
+
+await loadBankEwallet();
+
+/* ================= FORMAT RUPIAH INPUT ================= */
+
+const jumlahInput =
+document.getElementById(
+"jumlahPembayaran"
+);
+
+jumlahInput.addEventListener(
+"input",
+function(){
+
+  this.value =
+  this.value.replace(
+    /[^0-9]/g,
+    ""
+  );
+
+}
+);
+
+/* ================= GLOBAL ================= */
+
+window.userData = userData;
+window.selectedBankRef = () => selectedBank;
+
+
+
+
+let pendingData = null;
+
+/* ================= CLICK BAYAR ================= */
+document.getElementById("btnBayar")
+.addEventListener("click", async (e) => {
+  e.preventDefault();
+
+  const namaRekening =
+    document.getElementById("namaRekening").value.trim();
+
+  const nomorRekening =
+    document.getElementById("nomorRekening").value.trim();
+
+  const jumlah =
+    Number(document.getElementById("jumlahPembayaran").value || 0);
+
+  const catatan =
+    document.getElementById("catatan").value.trim();
+
+  const bank = selectedBank;
+
+  // ================= VALIDASI =================
+if(!namaRekening){
+  showV99Alert("Nama rekening wajib diisi");
+  return;
+}
+
+if(!nomorRekening){
+  showV99Alert("Nomor rekening wajib diisi");
+  return;
+}
+
+if(!jumlah){
+  showV99Alert("Jumlah pembayaran wajib diisi");
+  return;
+}
+
+if(!bank){
+  showV99Alert("Pilih bank atau e-wallet");
+  return;
+}
+
+if(jumlah < minimalDeposit){
+  showV99Alert(
+    `Minimal deposit Rp ${minimalDeposit.toLocaleString("id-ID")}`
+  );
+  return;
+}
+
+  // ================= SIMPAN DATA SEMENTARA =================
+pendingData = {
+    namaRekening,
+    nomorRekening,
+    jumlah,
+    catatan,
+    bank,
+    bankKey: selectedBankKey,
+    bankData: selectedBankData
+};
+
+  // ================= SHOW POPUP =================
+  document.getElementById("confirmAmount").innerText =
+    "Rp " + jumlah.toLocaleString("id-ID");
+
+  document.getElementById("confirmPopup").style.display = "flex";
+});
+
+
+/* ================= BUTTON KEMBALI ================= */
+document.getElementById("cancelBtn").onclick = () => {
+  document.getElementById("confirmPopup").style.display = "none";
+};
+
+
+
+
+
+
+/* ================= CONFIRM & SEND FIREBASE ================= */
+document.getElementById("okBtn").onclick = async () => {
+
+  try {
+
+    // ================= AMBIL LIMIT =================
+    const limitSnap = await get(ref(db, "Waktu_pembayaran"));
+
+    let batasDeposit = 2;
+
+    if (limitSnap.exists()) {
+      batasDeposit = Number(limitSnap.val().batasDeposit || 2);
+    }
+
+    // ================= AMBIL USER DATA =================
+    const userRef = ref(db, "users2/" + login.userId);
+    const userSnap = await get(userRef);
+
+    let depositCount = 0;
+
+    if (userSnap.exists()) {
+      depositCount = Number(userSnap.val().depositCount || 0);
+    }
+
+    // ================= CEK LIMIT (INI FIX UTAMA) =================
+if (depositCount >= batasDeposit) {
+
+  showV99Alert(`
+    Batas Verifikasi kamu sudah mencapai maksimum (<b>${batasDeposit}/24</b>).<br><br>
+    Silakan hubungi <b style="color:#007bff; cursor:pointer;"
+    onclick="location.href='Layanan_pelanggan.html'">
+    Layanan Pelanggan</b> untuk bantuan lebih lanjut.
+  `);
+
+  return;
+}
+
+    // ================= TAMBAH COUNTER =================
+    let newCount = depositCount + 1;
+
+    // ================= EXPIRY =================
+    const durasiMenit = limitSnap.exists()
+      ? Number(limitSnap.val().durasiMenit || 30)
+      : 30;
+
+    const expiryTime =
+      Date.now() + (durasiMenit * 60 * 1000);
+
+    // ================= SIMPAN DEPOSIT =================
+    const newRef = push(ref(db,"Deposithost"));
+
+    await set(newRef, {
+      depositId: newRef.key,
+      userId: login.userId,
+      nama: userData.nama || "",
+      email: userData.email || "",
+      wa: userData.wa || "",
+      appName: userData.appName || "",
+
+      namaRekening: pendingData.namaRekening,
+      nomorRekening: pendingData.nomorRekening,
+      jumlah: pendingData.jumlah,
+
+// Identitas bank
+bankId: pendingData.bank,
+bankKey: pendingData.bankKey,
+
+// Snapshot rekening tujuan
+bankLogo: pendingData.bankData?.logo || "",
+bankNamaRekening: pendingData.bankData?.namaRekening || "",
+bankNoRekening: pendingData.bankData?.noRekening || "",
+
+      catatan: pendingData.catatan,
+
+      read: false,
+      status: "pending",
+
+      createdAt: Date.now(),
+      expiryTime: expiryTime
+    });
+
+    // ================= UPDATE USER =================
+    await update(userRef, {
+      activeDepositId: newRef.key,
+      depositCount: newCount
+    });
+
+    document.getElementById("confirmPopup").style.display = "none";
+
+    window.location.href = "Tujuan_pembayaran.html";
+
+  } catch(err) {
+    console.error(err);
+    alert("Gagal menyimpan data: " + err.message);
+  }
+};
+
+
+
+let v99popupOpen = false;
+
+/* OPEN POPUP */
+window.openV99History = function(){
+
+  document.getElementById("v99popupHistory").style.display = "block";
+  v99popupOpen = true;
+
+  loadV99History(); // ambil data firebase
+};
+
+/* CLOSE POPUP */
+window.closeV99History = function(){
+
+  document.getElementById("v99popupHistory").style.display = "none";
+  v99popupOpen = false;
+};
+
+/* BACK BUTTON HP OVERRIDE */
+window.addEventListener("popstate", function(){
+
+  if(v99popupOpen){
+
+    closeV99History();
+
+    // cegah keluar halaman
+    history.pushState(null, null, location.href);
+  }
+
+});
+
+
+
+async function loadV99History(){
+
+    const snap = await get(ref(db, "Deposithost"));
+
+    const box = document.getElementById("v99popupHistoryList");
+
+    box.innerHTML = "";
+
+    if(!snap.exists()){
+        box.innerHTML = `
+            <div class="v99-history-empty">
+                <i class="fa-solid fa-receipt"></i>
+                Belum ada riwayat pembayaran.
+            </div>
+        `;
+        return;
+    }
+
+    const items = [];
+
+    snap.forEach(child => {
+
+        const d = child.val();
+
+        if(d.userId !== login.userId) return;
+
+        items.push(d);
+
+    });
+
+    items.sort((a, b) =>
+        (b.createdAt || 0) - (a.createdAt || 0)
+    );
+
+    // TOTAL TRANSAKSI
+    const totalTransaksi = items.reduce((total, item) => {
+        return total + Number(item.jumlah || 0);
+    }, 0);
+
+    box.innerHTML = `
+        <div class="v99-history-summary">
+            <small>Total nominal transaksi</small>
+            <strong>Rp ${totalTransaksi.toLocaleString("id-ID")}</strong>
+            <small>${items.length} transaksi tercatat</small>
+        </div>
+
+        <div class="v99-history-section-title">
+            Semua Transaksi
+        </div>
+    `;
+
+    if(items.length === 0){
+
+        box.innerHTML += `
+            <div class="v99-history-empty">
+                <i class="fa-solid fa-receipt"></i>
+                Belum ada riwayat pembayaran.
+            </div>
+        `;
+
+        return;
+    }
+
+    items.forEach(d => {
+
+        const div = document.createElement("div");
+
+        div.className = "v99-history-card";
+
+        const status = String(d.status || "pending").toLowerCase();
+
+        let statusText = "Menunggu";
+        let statusClass = "v99-status-pending";
+
+        if(["success", "berhasil", "approved", "completed"].includes(status)){
+            statusText = "Berhasil";
+            statusClass = "v99-status-success";
+        }
+        else if(["failed", "gagal", "rejected", "cancelled"].includes(status)){
+            statusText = "Gagal";
+            statusClass = "v99-status-failed";
+        }
+        else if(["expired", "kedaluwarsa"].includes(status)){
+            statusText = "Kedaluwarsa";
+            statusClass = "v99-status-expired";
+        }
+
+        const tanggal = d.createdAt
+            ? new Date(d.createdAt).toLocaleString("id-ID", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            })
+            : "-";
+
+        const logo = d.bankLogo || "bank-default.png";
+
+        const bankName = d.bankId || "Pembayaran";
+
+        div.innerHTML = `
+            <div class="v99-history-card-top">
+
+                <img
+                    class="v99-history-bank-logo"
+                    src="${logo}"
+                    onerror="this.src='bank-default.png'"
+                    alt="Bank">
+
+                <div class="v99-history-bank-info">
+                    <strong>${bankName}</strong>
+                    <small>ID: ${d.depositId || "-"}</small>
+                </div>
+
+                <span class="v99-history-status ${statusClass}">
+                    ${statusText}
+                </span>
+
+            </div>
+
+            <div class="v99-history-divider"></div>
+
+            <div class="v99-history-amount">
+                Rp ${Number(d.jumlah || 0).toLocaleString("id-ID")}
+            </div>
+
+            <div class="v99-history-bottom">
+
+                <span class="v99-history-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    ${tanggal}
+                </span>
+
+                <span class="v99-history-detail">
+                    Lihat Detail
+                    <i class="fa-solid fa-chevron-right"></i>
+                </span>
+
+            </div>
+        `;
+
+        div.onclick = () => {
+
+            location.href =
+                "Tujuan_pembayaran.html?id=" +
+                encodeURIComponent(d.depositId);
+
+        };
+
+        box.appendChild(div);
+
+    });
+
+}
+
+
+window.showV99Alert = function(msg){
+  document.getElementById("v99alertText").innerHTML = msg;
+  document.getElementById("v99alertBox").style.display = "flex";
+};
+
+window.closeV99Alert = function(){
+  document.getElementById("v99alertBox").style.display = "none";
+};
+
+
+
+
+window.toggleBankInfo = function () {
+    const popup = document.getElementById("bankInfoPopup");
+
+    if (!popup) {
+        console.error("Elemen #bankInfoPopup tidak ditemukan.");
+        return;
+    }
+
+    popup.classList.toggle("active");
+};
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        document.getElementById("bankInfoPopup")
+            ?.classList.remove("active");
+    }
+});
+</script>
+
+
+
+
+
+<div id="v99alertBox" style="
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+justify-content:center;
+align-items:center;
+z-index:99999;
+">
+
+<div style="
+background:#fff;
+padding:18px;
+border-radius:12px;
+width:260px;
+text-align:center;
+font-family:Poppins;
+">
+
+<div style="font-size:16px;font-weight:600;margin-bottom:10px;">
+Peringatan
+</div>
+
+<div id="v99alertText" style="font-size:13px;color:#444;margin-bottom:15px;">
+Pesan
+</div>
+
+<button onclick="closeV99Alert()" style="
+padding:8px 15px;
+border:none;
+background:#8e44ad;
+color:#fff;
+border-radius:8px;
+cursor:pointer;
+width:100%;
+">
+OK
+</button>
+
+</div>
+</div>
+
+</body>
+</html>

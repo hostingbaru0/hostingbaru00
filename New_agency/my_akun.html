@@ -1,0 +1,1477 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>My-Akun</title>
+
+<style>
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  outline: none !important;
+}
+
+button, a, div, span, img {
+  outline: none !important;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+* {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+html,
+body {
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+
+body {
+  background:#ffffff;
+  padding-bottom:80px;
+  font-family:'Poppins', sans-serif;
+}
+
+/* CARD PROFILE */
+.profile-card {
+  padding:18px;
+  border-radius:18px;
+  margin:12px;
+  margin-top:40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:auto;
+  min-width:0;
+  max-width:100%;
+  gap:8px;
+}
+
+.left {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:1;
+  min-width:0;
+  max-width:100%;
+}
+
+.avatar {
+  width:60px;
+  height:60px;
+  min-width:60px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#ddd;
+  overflow:hidden;
+}
+
+.avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.name {
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.info {
+  font-size:12px;
+  color:#777;
+  margin-top:3px;
+}
+
+/* BADGE */
+.badge {
+  font-size:11px;
+  background:linear-gradient(45deg,#ff4d8d,#7a5cff);
+  color:white;
+  padding:1px 8px;
+  border-radius:20px;
+  display:inline-block;
+  margin-top:5px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+.edit {
+  position:relative;
+  flex-shrink:0;
+}
+
+.edit img {
+  width:25px;
+  height:25px;
+  object-fit:contain;
+  cursor:pointer;
+  position:relative;
+  top:-55px;
+}
+
+/* CREDIT CARD */
+.credit-card {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:22px;
+  padding:24px 15px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+  margin:12px;
+  min-width:0;
+  max-width:calc(100% - 24px);
+}
+
+.credit-left {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:20px;
+  font-weight:bold;
+  color:#6c2cff;
+  min-width:0;
+}
+
+.saldo-icon {
+  width:30px;
+  height:30px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+
+#saldo {
+  font-weight:bold;
+  color:#8d3efa;
+  overflow-wrap:anywhere;
+}
+
+.credit-btn {
+  padding:12px 15px;
+  border-radius:50px;
+  background:#8100ff;
+  font-size:14px;
+  font-weight:bold;
+  color:#ffffff;
+  cursor:pointer;
+  flex-shrink:0;
+  white-space:nowrap;
+}
+
+/* MENU */
+.menu {
+  margin:12px;
+  padding:8px 0;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+
+.item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  cursor:pointer;
+  margin-bottom:8px;
+  border-radius:12px;
+  min-width:0;
+  gap:8px;
+}
+
+.item:last-child {
+  margin-bottom:0;
+}
+
+.left-item {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  color:#333;
+  min-width:0;
+}
+
+.icon {
+  width:22px;
+  height:22px;
+  flex-shrink:0;
+}
+
+/* BOTTOM NAV */
+#bottomNav {
+  position:fixed;
+  bottom:10px;
+  left:0;
+  width:100%;
+  max-width:100%;
+  background:#fff;
+  display:flex;
+  justify-content:space-around;
+  padding:8px 0;
+  z-index:9999;
+}
+
+#bottomNav .nav-item {
+  text-align:center;
+  flex:1;
+  cursor:pointer;
+  user-select:none;
+  min-width:0;
+}
+
+#bottomNav img {
+  width:38px;
+  max-width:100%;
+}
+
+.nav-item.active .nav-icon {
+  transform:scale(1.1);
+  transition:0.2s;
+}
+
+/* SMALL TEXT */
+small {
+  font-size:11px;
+  color:#999;
+}
+
+.country {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  color:#666;
+  padding:4px 0;
+  min-width:0;
+}
+
+.country .icon {
+  width:15px;
+  height:15px;
+  border-radius:10px;
+}
+
+.age {
+  font-size:14px;
+  color:#555;
+  margin-bottom:4px;
+  display:flex;
+  gap:5px;
+  align-items:center;
+  margin-top:5px;
+}
+
+/* ================================
+   LEVEL DAN VERIFIKASI RESPONSIVE
+   ================================ */
+
+.level-row {
+  display:flex;
+  align-items:center;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  gap:4px;
+  overflow:visible;
+}
+
+/* Badge level tetap di sebelah kiri */
+.level-row > .badge {
+  flex-shrink:0;
+  max-width:45%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Verifikasi tetap di ujung kanan */
+.verify {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  background:#e5e5e575;
+  padding:3px 8px;
+  border-radius:6px;
+  font-size:clamp(9px, 2.7vw, 12px);
+  color:#9932ff;
+
+  margin-left:auto;
+  margin-right:-50px;
+
+  flex-shrink:0;
+  min-width:0;
+  max-width:calc(100% - 55px);
+  white-space:nowrap;
+}
+
+.verify img {
+  width:18px;
+  height:18px;
+  min-width:18px;
+  flex-shrink:0;
+  border-radius:4px;
+}
+
+.verify span {
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  min-width:0;
+}
+
+/* Kolom informasi profil harus bisa mengecil */
+.left > div:last-child {
+  flex:1;
+  min-width:0;
+  max-width:100%;
+}
+
+/* Layar Android kecil */
+@media (max-width:360px) {
+  .profile-card {
+    padding:14px;
+    gap:6px;
+  }
+
+  .left {
+    gap:9px;
+  }
+
+  .avatar {
+    width:52px;
+    height:52px;
+    min-width:52px;
+  }
+
+  .level-row {
+    gap:5px;
+  }
+
+  .level-row > .badge {
+    font-size:10px;
+    padding:1px 6px;
+  }
+
+  .verify {
+    padding:3px 6px;
+    gap:3px;
+    font-size:9px;
+  }
+
+  .verify img {
+    width:16px;
+    height:16px;
+    min-width:16px;
+  }
+
+  .edit img {
+    width:22px;
+    height:22px;
+  }
+}
+
+/* Layar sangat kecil atau saat zoom */
+@media (max-width:320px) {
+  .profile-card {
+    padding:12px;
+    margin-left:8px;
+    margin-right:8px;
+  }
+
+  .left {
+    gap:7px;
+  }
+
+  .avatar {
+    width:46px;
+    height:46px;
+    min-width:46px;
+  }
+
+  .verify {
+    padding:2px 5px;
+    font-size:9px;
+  }
+
+  .verify img {
+    width:14px;
+    height:14px;
+    min-width:14px;
+  }
+}
+
+/* LOADING */
+#loadingScreen {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999999;
+}
+
+.spinner {
+  width:24px;
+  height:24px;
+  border:3px solid #eee;
+  border-top:3px solid #8a00ff;
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+
+@keyframes spin {
+  from {transform:rotate(0deg);}
+  to {transform:rotate(360deg);}
+}
+
+/* FAKE CALL */
+.fake-call-popup {
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999999;
+}
+
+#fakeCallCamera {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+  transform:scaleX(-1);
+}
+
+.fake-call-box::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.35);
+  z-index:1;
+}
+
+.call-user-info,
+.call-top-icons,
+.fake-call-center,
+.fake-call-actions {
+  z-index:2;
+}
+
+.call-name-row {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.call-country-row {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.fake-call-level {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  color:#fff;
+  font-size:10px;
+  padding:2px 4px;
+  border-radius:20px;
+  font-weight:400;
+}
+
+.level-icon {
+  width:14px;
+  height:14px;
+  object-fit:contain;
+}
+
+/* Warna per level */
+.level-0 { background:#777; }
+.level-1 { background:#22c55e; }
+.level-2 { background:#3b82f6; }
+.level-3 { background:#a855f7; }
+.level-4 { background:#f59e0b; }
+.level-5 { background:#ef4444; }
+.level-6 { background:linear-gradient(90deg,#b00074,#dd0383); }
+.level-7 { background:linear-gradient(90deg,#00c6ff,#0072ff); }
+.level-8 { background:linear-gradient(90deg,#8e2de2,#ff0080); }
+.level-9 { background:linear-gradient(90deg,#f7971e,#ffd200); }
+.level-10 { background:linear-gradient(90deg,#ff512f,#dd2476); }
+
+.fake-call-umur {
+  color:#fff;
+  font-size:12px;
+}
+
+.fake-call-bonus {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  color:#fff;
+  font-size:12px;
+  font-weight:400;
+  text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+
+.bonus-coin {
+  width:15px;
+  height:15px;
+  object-fit:contain;
+}
+
+.call-action-item {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+
+.call-btn-text {
+  color:#fff;
+  font-size:13px;
+  font-weight:500;
+  text-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+
+/* Efek gelap */
+.fake-call-box::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.35);
+}
+
+.call-user-info {
+  position:absolute;
+  top:25px;
+  left:20px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  z-index:2;
+}
+
+.call-user-info {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:rgb(27 27 27 / 7%);
+  padding:10px 14px;
+  border-radius:50px;
+  width:fit-content;
+}
+
+.fake-call-foto {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid #787878;
+}
+
+.call-user-text {
+  color:#fff;
+}
+
+.fake-call-negara span {
+  font-size:12px;
+  font-weight:400;
+  opacity:.9;
+}
+
+.fake-call-nama {
+  font-size:14px;
+  font-weight:500;
+}
+
+.fake-call-negara {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:13px;
+}
+
+.fake-call-negara img {
+  width:10px;
+  height:10px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* Kanan atas */
+.call-top-icons {
+  position:absolute;
+  top:25px;
+  right:20px;
+  display:flex;
+  gap:15px;
+  z-index:2;
+}
+
+.call-top-icons img {
+  width:28px;
+  height:28px;
+  object-fit:contain;
+}
+
+/* Tengah */
+.fake-call-center {
+  position:absolute;
+  left:50%;
+  top:80%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  z-index:2;
+}
+
+.fake-call-text {
+  color:#fff;
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.fake-call-pesan {
+  color:#fff;
+  font-size:16px;
+}
+
+/* Tombol bawah */
+.fake-call-actions {
+  position:absolute;
+  bottom:50px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:90px;
+  z-index:2;
+}
+
+.call-btn-img {
+  width:70px;
+  height:70px;
+  object-fit:contain;
+  cursor:pointer;
+}
+
+@media(max-width:600px) {
+  .fake-call-actions {
+    gap:140px;
+  }
+
+  .call-btn-img {
+    width:65px;
+    height:65px;
+  }
+}
+
+.rejctshow37896 {
+  position:fixed;
+  left:50%;
+  bottom:90px;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,.85);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:15px;
+  font-size:14px;
+  z-index:999999;
+  display:none;
+}
+
+.connectingCall37896 {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999999;
+}
+
+.connectingCall37896-box {
+  background:rgba(0,0,0,.8);
+  color:#fff;
+  padding:18px 25px;
+  border-radius:20px;
+  font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+
+<!-- PROFILE -->
+<div class="profile-card">
+  <div class="left">
+    <div class="avatar">
+      <img id="foto" src="default_pic_100.png">
+    </div>
+
+    <div>
+      <div class="name" id="nama">-</div>
+
+      <div class="age" style="font-size:14px; color:#444;">
+        <img id="genderIcon" class="icon" alt="Gender"
+             src="im_reward_state_outdate.png"
+             style="width:18px; height:18px;">
+        <span id="umur">0</span>
+      </div>
+
+      <div class="country">
+        <img src="indonesialogo.png" class="icon" alt="Flag"> Indonesia
+      </div>
+
+      <div class="level-row">
+        <div class="badge" id="levelBadge">Level 0</div>
+
+        <div style="flex:1; min-width:0;"></div>
+
+        <div class="verify">
+          <img id="statusIcon" src="loading2 - Copy.png" alt="Status">
+          <span id="statusVerifikasi">Memuat</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="edit">
+    <img src="assets/images/edit_profile_icon.png"
+         alt="edit"
+         style="cursor:pointer;"
+         onclick="window.location.href='edit_my_data.html'">
+  </div>
+</div>
+
+<!-- CREDIT -->
+<div class="credit-card">
+  <div class="credit-left">
+    <img src="assets/images/credit.png" class="saldo-icon">
+    <span id="saldo">0</span>
+  </div>
+
+  <div class="credit-btn" onclick="window.location.href='My_Credits.html'">
+    Credits
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="menu">
+
+  <div class="item" onclick="window.location.href='token_saya.html'">
+    <div class="left-item">
+      <img class="icon" src="assets/images/rokensaya.png">
+      Token Saya
+    </div>
+
+    <div style="display:flex;align-items:center;gap:6px;">
+      <img src="token_wrap.png" style="width:16px;height:16px;">
+      <span id="coinValue">0</span>
+      <img src="right_arrow_gray.png" style="width:16px;height:16px;">
+    </div>
+  </div>
+
+  <div class="item" onclick="window.location.href='setelan_obrolan.html'">
+    <div class="left-item">
+      <img class="icon" src="assets/images/setelenobrolan.png">
+      Setelan Obrolan
+    </div>
+    <img src="right_arrow_gray.png" style="width:16px;height:16px;">
+  </div>
+
+  <div class="item" onclick="window.location.href='level_saya.html'">
+    <div class="left-item">
+      <img class="icon" src="assets/images/levelsaya.png">
+      Level Saya
+    </div>
+    <img src="right_arrow_gray.png" style="width:16px;height:16px;">
+  </div>
+
+  <div class="item" onclick="window.location.href='rating_saya.html'">
+    <div class="left-item">
+      <img class="icon" src="assets/images/ratingsaya.png">
+      Rating Saya
+    </div>
+    <img src="right_arrow_gray.png" style="width:16px;height:16px;">
+  </div>
+
+  <div class="item" onclick="window.location.href='My_Credits.html'">
+    <div class="left-item">
+      <img class="icon" src="assets/images/menjadivip.png">
+      Hasil Agency
+    </div>
+    <img src="right_arrow_gray.png" style="width:16px;height:16px;">
+  </div>
+
+  <div class="item" onclick="window.location.href='undang_vip.html'">
+    <div class="left-item">
+      <img class="icon" src="assets/images/undang.png">
+      Undang Untuk VIP
+    </div>
+    <img src="right_arrow_gray.png" style="width:16px;height:16px;">
+  </div>
+
+  <div class="item" onclick="window.location.href='setelan_agency.html'">
+    <div class="left-item">
+      <img class="icon" src="assets/images/setelanaplikasi.png">
+      Setelan Agency
+    </div>
+    <img src="right_arrow_gray.png" style="width:16px;height:16px;">
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div id="bottomNav">
+
+  <div class="nav-item" onclick="goNav(this,'home.html','home')">
+    <img class="nav-icon"
+         src="destiny_icon_normal.png"
+         data-default="destiny_icon_normal.png"
+         data-active="destiny_icon_selected.png">
+  </div>
+
+  <div class="nav-item" onclick="goNav(this,'dunia.html','dunia')">
+    <img class="nav-icon"
+         src="match_icon_normal.png"
+         data-default="match_icon_normal.png"
+         data-active="match_icon_selected.png">
+  </div>
+
+  <div class="nav-item" onclick="goNav(this,'inbox.html','inbox')">
+    <img class="nav-icon"
+         src="msg_icon_normal.png"
+         data-default="msg_icon_normal.png"
+         data-active="msg_icon_selected.png"
+         style="width:38px;">
+  </div>
+
+  <div class="nav-item" onclick="goNav(this,'my_akun.html','saya')">
+    <img class="nav-icon"
+         src="mine_icon_normal.png"
+         data-default="mine_icon_normal.png"
+         data-active="mine_icon_selected.png">
+  </div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+  getDatabase,
+  ref,
+  get,
+  update,
+  onValue,
+  push
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+/* ================= FIREBASE ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+  authDomain: "users-96dc5.firebaseapp.com",
+  databaseURL: "https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "users-96dc5",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+/* ================= SESSION ================= */
+const loginRaw = localStorage.getItem("user");
+
+if (!loginRaw || loginRaw === "null") {
+  window.location.replace("Login.html");
+}
+
+const login = JSON.parse(loginRaw);
+
+if (!login?.userId) {
+  localStorage.clear();
+  sessionStorage.clear();
+  window.location.replace("Login.html");
+}
+
+async function checkUserStatus() {
+  try {
+    const snap = await get(ref(db, "Statusakun_host/" + login.userId));
+
+    if (!snap.exists()) return;
+
+    const data = snap.val();
+    const status = data.status;
+
+    if (status === "banned" || status === "suspend") {
+      localStorage.removeItem("user");
+      sessionStorage.clear();
+      window.location.replace("status_akun.html");
+    }
+
+  } catch (err) {
+    console.log("status check error:", err);
+  }
+}
+
+checkUserStatus();
+setInterval(checkUserStatus, 5000);
+
+let fakeStream = null;
+
+/* START CAMERA */
+async function startFakeCamera() {
+  try {
+    if (fakeStream) return;
+
+    const video = document.getElementById("fakeCallCamera");
+
+    if (!video) return;
+
+    fakeStream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode:"user"
+      },
+      audio:false
+    });
+
+    video.srcObject = fakeStream;
+
+  } catch(err) {
+    console.log("Camera gagal:", err);
+  }
+}
+
+/* STOP CAMERA */
+function stopFakeCamera() {
+  if (fakeStream) {
+    fakeStream.getTracks().forEach(track => {
+      track.stop();
+    });
+
+    fakeStream = null;
+  }
+
+  const video = document.getElementById("fakeCallCamera");
+
+  if (video) {
+    video.srcObject = null;
+  }
+}
+
+onValue(
+  ref(db, "IncomingCall/" + login.userId),
+  snap => {
+
+    if (!snap.exists()) {
+      fakeCallPopup.style.display = "none";
+      stopFakeCamera();
+      return;
+    }
+
+    const d = snap.val();
+
+    window.currentIncomingData = d;
+    window.currentCallTargetId = d.targetId || "";
+    window.currentCallerUid = d.callerUid || "";
+
+    if (!d.aktif) {
+      fakeCallPopup.style.display = "none";
+      stopFakeCamera();
+      return;
+    }
+
+    fakeCallPopup.style.display = "flex";
+    startFakeCamera();
+
+    fakeCallFoto.src = d.foto || "default.png";
+
+    fakeCallNama.innerText =
+      (d.nama || "Unknown").length > 5
+        ? (d.nama || "Unknown").substring(0, 5) + "..."
+        : (d.nama || "Unknown");
+
+    fakeCallNegara.innerText = d.negara || "";
+    fakeCallNegaraLogo.src = d.negaraLogo || "";
+
+    const lv = String(d.level || "0");
+
+    const levelIcons = {
+      "0": "user_level_0_icon.png",
+      "1": "user_level_1_icon.png",
+      "2": "user_level_2_icon.png",
+      "3": "user_level_3_icon.png",
+      "4": "user_level_4_icon.png",
+      "5": "user_level_5_icon.png",
+      "6": "user_level_6_icon.png",
+      "7": "user_level_7_icon.png",
+      "8": "user_level_8_male_icon.png",
+      "9": "user_level_9_icon.png",
+      "10": "user_level_10_icon.png"
+    };
+
+    fakeCallLevel.className = "fake-call-level level-" + lv;
+
+    fakeCallLevel.innerHTML = `
+      <img
+        src="${levelIcons[lv] || "user_level_0_icon.png"}"
+        class="level-icon"
+      >
+      Lv.${lv}
+    `;
+
+    fakeCallUmur.innerText = (d.umur || "18") + "";
+
+    fakeCallBonus.innerHTML = `
+      ${d.bonus || "+201"}
+      <img src="credit.png" class="bonus-coin">
+      /menit
+    `;
+
+    fakeCallPesan.innerText = d.pesan || "";
+  }
+);
+
+/* TOLAK */
+window.closeFakeCall = async function() {
+
+  document.getElementById("rejctshow37896").style.display = "block";
+
+  setTimeout(() => {
+    document.getElementById("rejctshow37896").style.display = "none";
+  }, 2000);
+
+  await saveCallLog(
+    "Panggilan Dibatalkan",
+    "destiny_icon_video_call.png"
+  );
+
+  fakeCallPopup.style.display = "none";
+
+  await update(
+    ref(db, "IncomingCall/" + login.userId),
+    {
+      aktif:false
+    }
+  );
+};
+
+window.acceptFakeCall = async function() {
+
+  document.getElementById("connectingCall37896").style.display = "flex";
+
+  await saveCallLog(
+    "Panggilan Dijawab",
+    "destiny_icon_video_call.png"
+  );
+
+  await update(
+    ref(db, "IncomingCall/" + login.userId),
+    {
+      aktif:false
+    }
+  );
+
+  setTimeout(() => {
+    window.location.href =
+      "Panggilan_video.html?id=" +
+      (window.currentIncomingData?.targetId || "");
+  }, 1500);
+};
+
+function showReject37896() {
+  const box = document.getElementById("rejctshow37896");
+
+  box.style.display = "block";
+
+  setTimeout(() => {
+    box.style.display = "none";
+  }, 2000);
+}
+
+async function saveCallLog(status, logo) {
+  try {
+    const d = window.currentIncomingData || {};
+
+    const logData = {
+      userId: login.userId,
+      nama: d.nama || "",
+      profil: d.foto || "",
+      negara: d.negara || "",
+      level: d.level || 0,
+      logo,
+      status,
+      waktu: new Date().toLocaleString("id-ID"),
+      targetId: d.targetId || "",
+      read:false
+    };
+
+    await push(ref(db, "Logpanggilan"), logData);
+
+  } catch(err) {
+    console.log("LOG ERROR:", err);
+  }
+}
+
+const coinSpan = document.querySelector("#coinValue");
+
+async function loadCoin() {
+  const snap = await get(ref(db, `users2/${login.userId}`));
+
+  if (snap.exists()) {
+    const data = snap.val();
+    const coin = data.coin || 0;
+
+    if (coinSpan) {
+      coinSpan.textContent = coin.toLocaleString("id-ID");
+    }
+  } else {
+    if (coinSpan) {
+      coinSpan.textContent = "0";
+    }
+  }
+}
+
+loadCoin();
+
+function updateLastActive(page = "My_akun") {
+  update(ref(db, "users2/" + login.userId), {
+    lastActive: Date.now(),
+    currentPage: page
+  });
+}
+
+setInterval(() => {
+  updateLastActive();
+}, 60000);
+
+["click", "touchstart", "keydown"].forEach(evt => {
+  document.addEventListener(evt, () => {
+    updateLastActive();
+  }, { passive:true });
+});
+
+updateLastActive();
+updateLastActive("My_akun");
+
+/* ================= SAFE SET ================= */
+function safeSet(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.innerText = value ?? "-";
+}
+
+function setImg(id, src) {
+  const el = document.getElementById(id);
+  if (el) el.src = src;
+}
+
+/* ================= RESET ================= */
+safeSet("nama", "");
+safeSet("email", "-");
+safeSet("wa", "-");
+safeSet("saldo", "0");
+safeSet("bank", "-");
+safeSet("rek", "-");
+safeSet("namarek", "-");
+safeSet("levelBadge", "Level");
+
+/* ================= LOAD USER (FIX TOTAL) ================= */
+async function loadUser() {
+  try {
+
+    const snap = await get(ref(db, "users2"));
+    if (!snap.exists()) return;
+
+    const userId = login.userId;
+    let foundUser = null;
+
+    snap.forEach((childSnap) => {
+      if (childSnap.key === userId) {
+        foundUser = childSnap.val();
+      }
+    });
+
+    if (!foundUser) return;
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.innerText = val ?? "-";
+    };
+
+    setText("nama", foundUser.nama);
+    setText("email", foundUser.email);
+    setText("wa", foundUser.wa);
+    setText("umur", foundUser.umur);
+    setText("bank", foundUser.bank);
+    setText("rek", foundUser.noRek);
+    setText("namarek", foundUser.namaRek);
+    setText("levelBadge", foundUser.level || "Level 1");
+
+    const CREDIT_RATE = 171.1;
+
+    function formatSaldo(saldoRupiah) {
+      saldoRupiah = Number(saldoRupiah || 0);
+
+      if (saldoRupiah >= 1000000) {
+        const juta = saldoRupiah / 1000000;
+
+        return Number.isInteger(juta)
+          ? juta + "M"
+          : juta.toFixed(1) + "M";
+      }
+
+      const credits = saldoRupiah / CREDIT_RATE;
+      return credits.toFixed(1);
+    }
+
+    setText("saldo", formatSaldo(foundUser.saldo));
+
+    /* ================= FOTO ================= */
+    const foto = document.getElementById("foto");
+
+    if (foto) {
+      foto.src = foundUser.profil || "default_pic_100.png";
+    }
+
+    /* ================= GENDER ================= */
+    const genderIcon = document.getElementById("genderIcon");
+
+    if (genderIcon && foundUser.jk) {
+      genderIcon.src = foundUser.jk.toLowerCase().includes("laki")
+        ? "assets/images/male_icon_new_3.png"
+        : "assets/images/female_icon_new_3.png";
+    }
+
+    /* ================= STATUS ================= */
+    const icon = document.getElementById("statusIcon");
+    const text = document.getElementById("statusVerifikasi");
+
+    if (icon && text) {
+      const verified = foundUser.verified === true;
+
+      icon.src = verified
+        ? "verifikasi.png"
+        : "profile_verify_icon.png";
+
+      text.innerText = verified ? "Diverifikasi" : "Unverified";
+
+      if (!verified) text.style.color = "rgb(248 143 5)";
+    }
+
+  } catch(err) {
+    console.log("Error load user:", err);
+  }
+}
+
+loadUser();
+
+document.getElementById("statusVerifikasi").onclick = function() {
+  window.location.href = "Verifikasi.html";
+};
+
+/* ================= NAV ================= */
+window.goNav = function(el, url) {
+  document.querySelectorAll("#bottomNav .nav-item")
+    .forEach(i => i.classList.remove("active"));
+
+  el.classList.add("active");
+
+  setTimeout(() => {
+    window.location.href = url;
+  }, 150);
+};
+
+/* ================= AUTO NAV ================= */
+document.addEventListener("DOMContentLoaded", () => {
+
+  const items = document.querySelectorAll("#bottomNav .nav-item");
+
+  let mine = null;
+
+  items.forEach(item => {
+    if (item.getAttribute("onclick")?.includes("my_akun.html")) {
+      mine = item;
+    }
+  });
+
+  if (!mine) mine = items[items.length - 1];
+
+  if (mine) {
+    mine.classList.add("active");
+
+    const img = mine.querySelector(".nav-icon");
+    if (img) img.src = img.dataset.active;
+  }
+});
+
+/* ================= (NO zoom) ================= */
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("dragstart", e => e.preventDefault());
+document.addEventListener("selectstart", e => e.preventDefault());
+
+/* BLOCK ZOOM KEYBOARD */
+document.addEventListener("keydown", function(e) {
+  if (
+    (e.ctrlKey && e.key === "+") ||
+    (e.ctrlKey && e.key === "-") ||
+    (e.ctrlKey && e.key === "0") ||
+    (e.ctrlKey && e.key === "=")
+  ) {
+    e.preventDefault();
+  }
+});
+
+/* BLOCK PINCH ZOOM */
+document.addEventListener("gesturestart", function(e) {
+  e.preventDefault();
+});
+
+document.addEventListener("gesturechange", function(e) {
+  e.preventDefault();
+});
+
+document.addEventListener("gestureend", function(e) {
+  e.preventDefault();
+});
+/* ================= (NO zoom) ================= */
+
+</script>
+
+<div id="fakeCallPopup" class="fake-call-popup">
+
+  <div class="fake-call-box">
+
+    <video
+      id="fakeCallCamera"
+      autoplay
+      playsinline
+      muted
+    ></video>
+
+    <!-- KIRI ATAS -->
+    <div class="call-user-info">
+
+      <img
+        id="fakeCallFoto"
+        class="fake-call-foto">
+
+      <div class="call-user-text">
+
+        <div class="call-name-row">
+          <div
+            id="fakeCallNama"
+            class="fake-call-nama">
+          </div>
+
+          <div
+            id="fakeCallLevel"
+            class="fake-call-level">
+          </div>
+        </div>
+
+        <div class="call-country-row">
+
+          <div class="fake-call-negara">
+            <img id="fakeCallNegaraLogo">
+            <span id="fakeCallNegara"></span>
+          </div>
+
+          <div
+            id="fakeCallUmur"
+            class="fake-call-umur">
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- KANAN ATAS -->
+    <div class="call-top-icons">
+      <img src="video_report_icon.png">
+      <img src="video_close_icon.png">
+    </div>
+
+  </div>
+
+  <!-- TENGAH -->
+  <div class="fake-call-center">
+    <div
+      id="fakeCallBonus"
+      class="fake-call-bonus">
+    </div>
+  </div>
+
+  <!-- BAWAH -->
+  <div class="fake-call-actions">
+
+    <div class="call-action-item">
+      <img
+        src="hang_up_icon.png"
+        class="call-btn-img"
+        onclick="closeFakeCall()">
+
+      <div class="call-btn-text">
+        Batal
+      </div>
+    </div>
+
+    <div class="call-action-item">
+      <img
+        src="anwser_be_calling_icon.png"
+        class="call-btn-img"
+        onclick="acceptFakeCall()">
+
+      <div class="call-btn-text">
+        Jawab
+      </div>
+    </div>
+
+  </div>
+
+  <div id="rejctshow37896" class="rejctshow37896">
+    Pesan dibatalkan
+  </div>
+
+  <div id="connectingCall37896" class="connectingCall37896">
+    <div class="connectingCall37896-box">
+      Menghubungkan Panggilan...
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

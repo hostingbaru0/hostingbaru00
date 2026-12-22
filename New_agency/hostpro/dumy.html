@@ -1,0 +1,90 @@
+<button id="buatDummy">
+  Buat Data Dummy
+</button>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getDatabase,
+  ref,
+  push,
+  set
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+  authDomain: "users-96dc5.firebaseapp.com",
+  databaseURL: "https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "users-96dc5",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const namaList = [
+  "Rizky",
+  "Budi",
+  "Andi",
+  "Siti",
+  "Maya",
+  "Putri",
+  "Rahmat",
+  "Agus",
+  "Doni",
+  "Rina"
+];
+
+const fotoList = [
+  "https://i.pravatar.cc/150?img=1",
+  "https://i.pravatar.cc/150?img=2",
+  "https://i.pravatar.cc/150?img=3",
+  "https://i.pravatar.cc/150?img=4",
+  "https://i.pravatar.cc/150?img=5",
+  "https://i.pravatar.cc/150?img=6"
+];
+
+const levelList = [
+  "VIP 1",
+  "VIP 2",
+  "VIP 3",
+  "VIP 4",
+  "VIP 5"
+];
+
+const nominalList = [
+  50000,
+  100000,
+  150000,
+  250000,
+  500000,
+  1000000
+];
+
+document.getElementById("buatDummy").onclick = async () => {
+
+  const data = {
+    nama:
+      namaList[Math.floor(Math.random() * namaList.length)],
+
+    foto:
+      fotoList[Math.floor(Math.random() * fotoList.length)],
+
+    withdraw:
+      nominalList[Math.floor(Math.random() * nominalList.length)],
+
+    aplikasi: "Tigo",
+
+    level:
+      levelList[Math.floor(Math.random() * levelList.length)],
+
+    createdAt: Date.now()
+  };
+
+  const newRef = push(ref(db, "runningWithdraw"));
+
+  await set(newRef, data);
+
+  alert("Data dummy berhasil dibuat.");
+};
+</script>

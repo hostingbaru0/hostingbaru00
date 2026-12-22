@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<link
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+  rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+
+<title>People</title>
+
+<style>
+
+*{
+  font-family:'Poppins',sans-serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  outline: none !important;
+}
+
+/* hilangkan highlight saat klik/focus */
+button, a, div, span, img {
+  outline: none !important;
+}
+
+
+img {
+  
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+
+
+* {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#fff;
+padding-bottom:90px;
+padding-top:80px;
+font-family:'Poppins',sans-serif;
+}
+
+/* HEADER */
+
+.header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    padding: 20px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    background: #fff;
+    z-index: 999999999;
+}
+
+.tabs{
+display:flex;
+gap:15px;
+}
+
+.tab{
+font-size:18px;
+color:#aaa;
+cursor:pointer;
+}
+
+.tab.active{
+color:#000;
+font-weight:700;
+}
+
+.filter{
+  margin-left:auto;
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* kalau pakai gambar */
+.filter img{
+  width:28px;
+  height:28px;
+  object-fit:contain;
+}
+
+/* GRID */
+
+.people-grid{
+padding:10px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:6px;
+}
+
+.card{
+height:290px;
+border-radius:8px;
+overflow:hidden;
+position:relative;
+background:#ddd;
+}
+
+.card img{
+
+
+object-fit:cover;
+}
+
+.avatar-letter{
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:120px;
+color:white;
+font-weight:bold;
+}
+
+.blue{background:#5a6bd0;}
+.green{background:#005f48;}
+.purple{background:#6730c7;}
+.pink{background:#e40069;}
+.darkblue{background:#0f61ab;}
+
+.card-info{
+position:absolute;
+bottom:14px;
+left:8px;
+color:white;
+}
+
+.name{
+font-size:14px;
+font-weight:400;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.online{
+width:12px;
+height:12px;
+background:#00e5d1;
+border-radius:50%;
+}
+
+
+
+.chat-btn{
+  position:absolute;
+  bottom:9px;
+  right:14px;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+
+.chat-icon{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+}
+.flag{
+  width:14px;
+  height:14px;
+  object-fit:contain;
+  margin-right:4px;
+  border-radius:40px;
+}
+
+.country{
+  display:flex;
+  align-items:center;
+  font-size: 13px;
+  position:relative;
+  top:8px;
+}
+
+
+.profile-photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:8px;
+  display:block;
+}
+
+/* NAVIGASI BAWAH */
+ .nav-item.active {
+    color:#000; /* teks hitam */
+    font-weight:bold;
+  }
+
+/* Pastikan Swal selalu di paling depan */
+.swal2-container {
+  z-index: 99999 !important;
+  
+}
+
+
+#bottomNav .nav-item {
+  outline: none;        /* hilangkan outline default */
+  background: none;     /* pastikan background default kosong */
+  border: none;         /* hapus border jika ada */
+  user-select: none;    /* hilangkan highlight teks */
+}
+
+#bottomNav .nav-item:focus,
+#bottomNav .nav-item:active {
+  outline: none;        /* hilangkan titik blok hitam */
+  box-shadow: none;
+  background: none;     /* hilangkan background hitam saat klik */
+}
+
+
+ /* Navigasi bawah */
+#bottomNav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  z-index: 999999999; /* biar selalu di atas konten */
+  border-top: 1px solid #ffffff;
+}
+
+#bottomNav img {
+  width: 38px; /* sesuai permintaan kamu */
+}
+
+#bottomNav .nav-item {
+  text-align: center;
+  flex: 1;
+}
+
+
+.badge{
+position:absolute;
+background:red;
+color:white;
+font-size:12px;
+padding:2px 6px;
+border-radius:30px;
+margin-left:8px;
+margin-top:-5px;
+}
+
+.nav-item.active .nav-icon{
+  transform: scale(1.1);
+  transition: 0.2s;
+}
+
+
+
+
+
+
+.toast{
+  position:fixed;
+  bottom:80px; 
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#fff;
+  color:#000;
+  padding:10px 14px;
+  border-radius:12px;
+  z-index:99999;
+
+  opacity:0;
+  pointer-events:none;
+}
+
+/* animasi aktif */
+.toast.show{
+  animation:toastIn 0.25s ease forwards, toastOut 0.25s ease forwards 1.8s;
+}
+
+@keyframes toastIn{
+  from{
+    opacity:0;
+    transform:translateX(-50%) translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes toastOut{
+  from{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+  to{
+    opacity:0;
+    transform:translateX(-50%) translateY(20px);
+  }
+}
+
+.toast-icon{
+  width:18px;
+  height:18px;
+}
+
+#loadingScreen{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#0000002f;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999999;
+}
+
+.spinner{
+  width:24px;
+  height:24px;
+  border:3px solid #eee;
+  border-top:3px solid #000000;
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+
+
+
+
+
+
+
+
+
+.user-status-badge{
+  position:absolute;
+  top:10px;
+  left:10px;
+  z-index:5;
+
+  padding:5px 10px;
+  border-radius:9px;
+
+  font-size:12px;
+  font-weight:500;
+
+  display:flex;
+  align-items:center;
+  gap:5px;
+
+}
+
+.status-online{
+  background:rgb(163 163 163 / 41%);
+  color:#fff;
+}
+
+.status-busy{
+  background:rgb(163 163 163 / 41%);
+  color:#fff;
+}
+
+.status-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#00ff59;
+}
+
+.status-dot-busy{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#ff2b2b;
+}
+
+
+
+/* ================= PEOPLE GRID LOADING 9283 ================= */
+
+/* ================= PEOPLE LOADING FIX ================= */
+
+#ppl_loading_9283{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  grid-column:1/-1;
+  gap:6px;
+}
+
+.ppl_item_9283{
+  height:290px;
+  border-radius:24px;
+  overflow:hidden;
+  position:relative;
+  background:#f2f2f2;
+}
+
+/* area foto */
+.ppl_avatar_9283{
+  width:100%;
+  height:100%;
+  background:linear-gradient(
+    90deg,
+    #eeeeee 25%,
+    #dddddd 50%,
+    #eeeeee 75%
+  );
+  background-size:400% 100%;
+  animation:ppl_loading_anim_9283 1.3s infinite;
+}
+
+/* info kiri bawah */
+.ppl_text_box_9283{
+  position:absolute;
+  left:10px;
+  bottom:14px;
+}
+
+.ppl_name_9283{
+  width:90px;
+  height:14px;
+  border-radius:20px;
+  margin-bottom:10px;
+  background:linear-gradient(
+    90deg,
+    #f8f8f8 25%,
+    #e5e5e5 50%,
+    #f8f8f8 75%
+  );
+  background-size:400% 100%;
+  animation:ppl_loading_anim_9283 1.3s infinite;
+}
+
+.ppl_text_9283{
+  width:60px;
+  height:10px;
+  border-radius:20px;
+  background:linear-gradient(
+    90deg,
+    #f8f8f8 25%,
+    #e5e5e5 50%,
+    #f8f8f8 75%
+  );
+  background-size:400% 100%;
+  animation:ppl_loading_anim_9283 1.3s infinite;
+}
+
+/* tombol chat palsu */
+.ppl_chat_9283{
+  position:absolute;
+  right:14px;
+  bottom:9px;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:linear-gradient(
+    90deg,
+    #ffffff 25%,
+    #ececec 50%,
+    #ffffff 75%
+  );
+  background-size:400% 100%;
+  animation:ppl_loading_anim_9283 1.3s infinite;
+}
+
+@keyframes ppl_loading_anim_9283{
+  0%{
+    background-position:100% 0;
+  }
+  100%{
+    background-position:-100% 0;
+  }
+}
+
+
+.profile-photo{
+  content-visibility:auto;
+}
+
+
+
+
+
+
+
+
+
+
+
+.status2-badge{
+  display:inline-block;
+
+  padding:1px 5px;
+  margin-bottom:3px;
+
+  background:#ff3b30;
+  color:#fff;
+
+  font-size:10px;
+  font-weight:700;
+  font-family:'Poppins',sans-serif;
+  line-height:1.1;
+
+  border-radius:3px;
+
+  width:fit-content;
+  max-width:70px;
+
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+
+
+
+
+
+.showchat238{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.35);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999999;
+}
+
+.showchat238.show{
+  display:flex;
+}
+
+.showchat238-box{
+  background:#43434357;
+  padding:14px 18px;
+  border-radius:14px;
+  font-size:14px;
+  font-weight:600;
+  color:#ffffff;
+  max-width:280px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+
+
+</style>
+</head>
+<body>
+
+    <div id="loadingScreen" class="loading-screen">
+  <div class="spinner"></div>
+  <div class="loading-text"></div>
+</div>
+
+<div class="header">
+<div class="tabs">
+<div class="tab active">Orang</div>
+<div class="tab">Pesta</div>
+</div>
+
+<div class="filter" onclick="showToast('tidak dapat memilih negara saat ini', 'flag_other_country.png')">
+  <img src="country_filter_icon.png" class="filter-icon">
+</div>
+</div>
+
+
+
+
+<div class="people-grid" id="peopleGrid">
+
+  <div id="ppl_loading_9283">
+
+    <!-- 1 -->
+    <div class="ppl_item_9283">
+      <div class="ppl_avatar_9283"></div>
+      <div class="ppl_text_box_9283">
+        <div class="ppl_name_9283"></div>
+        <div class="ppl_text_9283"></div>
+      </div>
+      <div class="ppl_chat_9283"></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="ppl_item_9283">
+      <div class="ppl_avatar_9283"></div>
+      <div class="ppl_text_box_9283">
+        <div class="ppl_name_9283"></div>
+        <div class="ppl_text_9283"></div>
+      </div>
+      <div class="ppl_chat_9283"></div>
+    </div>
+
+    <!-- 3 -->
+    <div class="ppl_item_9283">
+      <div class="ppl_avatar_9283"></div>
+      <div class="ppl_text_box_9283">
+        <div class="ppl_name_9283"></div>
+        <div class="ppl_text_9283"></div>
+      </div>
+      <div class="ppl_chat_9283"></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="ppl_item_9283">
+      <div class="ppl_avatar_9283"></div>
+      <div class="ppl_text_box_9283">
+        <div class="ppl_name_9283"></div>
+        <div class="ppl_text_9283"></div>
+      </div>
+      <div class="ppl_chat_9283"></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="ppl_item_9283">
+      <div class="ppl_avatar_9283"></div>
+      <div class="ppl_text_box_9283">
+        <div class="ppl_name_9283"></div>
+        <div class="ppl_text_9283"></div>
+      </div>
+      <div class="ppl_chat_9283"></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="ppl_item_9283">
+      <div class="ppl_avatar_9283"></div>
+      <div class="ppl_text_box_9283">
+        <div class="ppl_name_9283"></div>
+        <div class="ppl_text_9283"></div>
+      </div>
+      <div class="ppl_chat_9283"></div>
+    </div>
+
+    <!-- 7 -->
+    <div class="ppl_item_9283">
+      <div class="ppl_avatar_9283"></div>
+      <div class="ppl_text_box_9283">
+        <div class="ppl_name_9283"></div>
+        <div class="ppl_text_9283"></div>
+      </div>
+      <div class="ppl_chat_9283"></div>
+    </div>
+
+    <!-- 8 -->
+    <div class="ppl_item_9283">
+      <div class="ppl_avatar_9283"></div>
+      <div class="ppl_text_box_9283">
+        <div class="ppl_name_9283"></div>
+        <div class="ppl_text_9283"></div>
+      </div>
+      <div class="ppl_chat_9283"></div>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+<!-- NAV BAWAH -->
+<div id="bottomNav">
+
+  <div class="nav-item"
+       onclick="goNav(this,'home.html')">
+    <img class="nav-icon"
+         src="destiny_icon_normal.png"
+         data-default="destiny_icon_normal.png"
+         data-active="destiny_icon_selected.png">
+  </div>
+
+  <div class="nav-item"
+       onclick="goNav(this,'dunia.html')">
+    <img class="nav-icon"
+         src="match_icon_normal.png"
+         data-default="match_icon_normal.png"
+         data-active="match_icon_selected.png">
+  </div>
+
+  <div class="nav-item"
+       onclick="goNav(this,'inbox.html')">
+    <img class="nav-icon"
+         src="msg_icon_normal.png"
+         data-default="msg_icon_normal.png"
+         data-active="msg_icon_selected.png">
+  </div>
+
+  <div class="nav-item"
+       onclick="goNav(this,'my_akun.html')">
+    <img class="nav-icon"
+         src="mine_icon_normal.png"
+         data-default="mine_icon_normal.png"
+         data-active="mine_icon_selected.png">
+  </div>
+
+</div>
+
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+  getDatabase,
+  ref,
+  get,
+  set,
+  push,
+  update,
+  remove,
+  onValue
+}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+  authDomain: "users-96dc5.firebaseapp.com",
+  databaseURL: "https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "users-96dc5",
+  storageBucket: "users-96dc5.firebasestorage.app",
+  messagingSenderId: "483322415863",
+  appId: "1:483322415863:web:1397a8f2e808e66ad9e1f2",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+
+
+
+function setActiveNav(el) {
+
+  document.querySelectorAll('#bottomNav .nav-item')
+    .forEach(item => {
+
+      item.classList.remove('active');
+
+      const img =
+        item.querySelector('.nav-icon');
+
+      if (img) {
+        img.src = img.dataset.default;
+      }
+    });
+
+  if (!el) return;
+
+  el.classList.add('active');
+
+  const activeImg =
+    el.querySelector('.nav-icon');
+
+  if (activeImg) {
+    activeImg.src =
+      activeImg.dataset.active;
+  }
+}
+
+window.goNav = function(el, url) {
+
+  setActiveNav(el);
+
+  setTimeout(() => {
+    window.location.href = url;
+  }, 30);
+};
+
+function restoreActiveNav() {
+
+  const page =
+    window.location.pathname
+      .split("/")
+      .pop()
+      .toLowerCase();
+
+  document
+    .querySelectorAll(
+      "#bottomNav .nav-item"
+    )
+    .forEach(item => {
+
+      const click =
+        (item.getAttribute("onclick") || "")
+          .toLowerCase();
+
+      if (click.includes(page)) {
+        setActiveNav(item);
+      }
+    });
+}
+
+/* LANGSUNG JALAN */
+restoreActiveNav();
+
+/* JAGA-JAGA SETELAH SEMUA ELEMENT SIAP */
+window.addEventListener(
+  "load",
+  restoreActiveNav
+);
+
+
+/* WAJIB LOGIN */
+
+const userLogin =
+JSON.parse(localStorage.getItem("user"));
+
+if(
+  !userLogin ||
+  !userLogin.email ||
+  !userLogin.wa
+){
+  window.location.href = "Login.html";
+  throw new Error("Belum login");
+}
+
+console.log(
+  "Login:",
+  userLogin.nama
+);
+
+
+
+
+
+
+
+
+let myJk = null;
+
+try{
+  const mySnap =
+    await get(
+      ref(
+        db,
+        "users2/" +
+        userLogin.userId
+      )
+    );
+
+  if(mySnap.exists()){
+    myJk =
+      mySnap.val().jk || null;
+  }
+}catch(e){
+  console.log(
+    "Gagal ambil jk login:",
+    e
+  );
+}
+
+console.log(
+  "JK Login:",
+  myJk
+);
+
+
+
+
+
+
+
+
+
+
+function updateLastActive(page = "Home") {
+
+  const login = JSON.parse(localStorage.getItem("user"));
+  if (!login?.userId) return;
+
+  update(ref(db, "users2/" + login.userId), {
+    lastActive: Date.now(),
+    currentPage: page
+  });
+
+}
+
+["click", "touchstart", "keydown"].forEach(evt => {
+  document.addEventListener(evt, () => {
+    updateLastActive("Home");
+  }, { passive: true });
+});
+
+updateLastActive("Home");
+
+
+
+
+
+
+const loadingScreen = document.getElementById("loadingScreen");
+const peopleGrid = document.getElementById("peopleGrid");
+
+const CACHE_KEY = "peopleCache_v1";
+
+// tampilkan cache dulu (kalau ada)
+const cache = localStorage.getItem(CACHE_KEY);
+if (cache) {
+  try {
+    peopleGrid.innerHTML = cache;
+    loadingScreen.style.display = "none";
+  } catch (e) {}
+}
+
+onValue(ref(db, "Users"), (snapshot) => {
+
+  if (!snapshot.exists()) {
+    peopleGrid.innerHTML = "";
+    loadingScreen.style.display = "none";
+    return;
+  }
+
+  let users = [];
+
+  snapshot.forEach((child) => {
+    users.push({
+      id: child.key,
+      data: child.val()
+    });
+  });
+
+  // random
+  users.sort(() => Math.random() - 0.5);
+
+  let html = "";
+
+
+  
+
+users.forEach((item) => {
+
+  const user = item.data;
+
+  // filter lawan jenis
+  if(myJk === "Perempuan"){
+    if(user.jk !== "Laki-laki"){
+      return;
+    }
+  }
+
+  if(myJk === "Laki-laki"){
+    if(user.jk !== "Perempuan"){
+      return;
+    }
+  }
+
+
+
+
+
+
+
+    const foto =
+      user.foto && user.foto.length
+        ? user.foto[0]
+        : "https://via.placeholder.com/400x600";
+
+ html += `
+  <div class="card"
+       onclick="window.location.href='Profil_users.html?id=${item.id}'">
+
+
+<div class="user-status-badge ${
+  user.online ? 'status-online' : 'status-busy'
+}">
+  ${
+    user.online
+      ? '<span class="status-dot"></span> Online'
+      : '<span class="status-dot-busy"></span> Busy'
+  }
+</div>
+
+
+    <img
+      src="${foto}"
+      class="profile-photo"
+      loading="lazy"
+      decoding="async"
+    >
+
+    <div class="card-info">
+
+
+
+
+
+  ${
+    user.status2
+      ? `
+      <div class="status2-badge">
+        ${user.status2}
+      </div>
+      `
+      : ""
+  }
+
+
+
+
+
+
+<div class="name">
+    ${
+    user.online
+      ? '<div class="online"></div>'
+      : ''
+  }
+  ${
+    (user.nama || "User").length > 9
+      ? (user.nama || "User").substring(0, 9) + "..."
+      : (user.nama || "User")
+  }
+</div>
+
+      <div class="country">
+        <img
+          src="${user.negaraLogo || 'indonesialogo.png'}"
+          class="flag"
+          loading="lazy"
+        >
+        ${user.negara || "Indonesia"}
+      </div>
+
+    </div>
+
+
+
+
+
+
+<div class="chat-btn"
+     onclick="
+       event.stopPropagation();
+       ${
+         user.online
+           ? `openVideoCall('${item.id}')`
+           : `showchat238('${user.status2 || ""}')`
+       }
+     ">
+  <img
+    src="${
+      user.online
+        ? 'destiny_icon_video_call.png'
+        : 'destiny_icon_msg_chat.png'
+    }"
+    class="chat-icon"
+    loading="lazy"
+  >
+</div>
+
+
+
+
+
+
+
+  </div>
+`;
+  });
+
+  // render sekali saja
+  peopleGrid.innerHTML = html;
+
+  // simpan ke browser
+  localStorage.setItem(CACHE_KEY, html);
+
+  loadingScreen.style.display = "none";
+  restoreActiveNav();
+});
+
+
+
+
+
+window.showToast = (text, icon = "logo.png") => {
+
+  const toast = document.getElementById("toast");
+  const toastText = document.getElementById("toastText");
+  const toastIcon = document.querySelector(".toast-icon");
+
+  if(!toast || !toastText || !toastIcon) return;
+
+  toastText.textContent = text;
+  toastIcon.src = icon;
+
+  // restart animasi
+  toast.classList.remove("show");
+  void toast.offsetWidth; // force reflow
+  toast.classList.add("show");
+};
+
+
+document.querySelectorAll(".tab").forEach(el => {
+  if (el.textContent.trim() === "Pesta") {
+    el.addEventListener("click", () => {
+      showToast("Menu pesta belum tersedia untuk anda", "match_locked_icon.png");
+    });
+  }
+});
+
+
+window.openVideoCall = async function(targetId){
+
+  try {
+
+    const login =
+      JSON.parse(localStorage.getItem("user"));
+
+    if (!login?.userId) {
+      location.href = "Login.html";
+      return;
+    }
+
+    // data user yang dipilih
+    const targetSnap =
+      await get(ref(db, "Users/" + targetId));
+
+    let nama = "Unknown";
+    let profil = "";
+    let negara = "Indonesia";
+    let level = 0;
+
+    if (targetSnap.exists()) {
+      const target = targetSnap.val();
+
+      nama = target.nama || "Unknown";
+      profil = target.foto?.[0] || "";
+      negara = target.negara || "Indonesia";
+      level = target.level || 0;
+    }
+
+const logData = {
+  userId: login.userId,
+
+  nama: nama,
+  profil: profil,
+  negara: negara,
+  level: level,
+
+  logo: "destiny_icon_video_call.png",
+  status: "Panggilan Dibatalkan",
+  waktu: new Date().toLocaleString("id-ID"),
+
+  targetId: targetId,
+
+  read: false
+};
+
+    await push(
+      ref(db, "Logpanggilan"),
+      logData
+    );
+
+  } catch(err){
+    console.log("LOG ERROR:", err);
+  }
+
+  window.location.href =
+    "Panggilan_video.html?id=" + targetId;
+};
+
+
+
+
+
+
+
+
+
+/* ================= (NO zoom) ================= */
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("dragstart", e => e.preventDefault());
+document.addEventListener("selectstart", e => e.preventDefault());
+
+/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+document.addEventListener("keydown", function (e) {
+  if (
+    (e.ctrlKey && e.key === "+") ||
+    (e.ctrlKey && e.key === "-") ||
+    (e.ctrlKey && e.key === "0") ||
+    (e.ctrlKey && e.key === "=")
+  ) {
+    e.preventDefault();
+  }
+});
+
+/* BLOCK PINCH ZOOM (mobile) */
+document.addEventListener("gesturestart", function (e) {
+  e.preventDefault();
+});
+
+document.addEventListener("gesturechange", function (e) {
+  e.preventDefault();
+});
+
+document.addEventListener("gestureend", function (e) {
+  e.preventDefault();
+});
+/* ================= (NO zoom) ================= */
+
+
+window.showchat238 = function(
+  status2 = "",
+  busy = false
+){
+
+  const box =
+    document.querySelector(
+      "#showchat238 .showchat238-box"
+    );
+
+  const isHost =
+    status2 === "Host";
+
+  if(busy){
+
+    box.textContent =
+      isHost
+        ? "Host sedang dalam panggilan lain."
+        : "Pengguna sedang dalam panggilan lain.";
+
+  }else{
+
+    box.textContent =
+      isHost
+        ? "Host sedang sibuk."
+        : "Pengguna sedang offline.";
+
+  }
+
+  const pop =
+    document.getElementById(
+      "showchat238"
+    );
+
+  pop.classList.add("show");
+
+  setTimeout(()=>{
+    pop.classList.remove("show");
+  },2000);
+
+};
+</script>
+<div id="toast" class="toast hidden">
+  <img src="logo.png" class="toast-icon">
+  <span id="toastText"></span>
+</div>
+
+
+
+<div id="showchat238" class="showchat238">
+  <div class="showchat238-box">
+    User sedang offline atau sibuk.
+  </div>
+</div>
+
+
+
+</body>
+</html>
