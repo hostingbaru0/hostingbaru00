@@ -522,7 +522,7 @@ onValue(ref(realtimeDb, "allhost"), (snap) => {
 
     fotoGrid.innerHTML = items.map(([id, val]) => `
         <div class="foto-box"
-        onclick="window.location.href='https://www.tigohost.online/allhost/allhost.html?id=${id}'">
+        onclick="window.location.href='https://tigohost.my.id/allhost/allhost.html?id=${id}'">
 
             <img src="${val.foto || 'https://via.placeholder.com/300'}" alt="${val.profil || 'host'}">
 

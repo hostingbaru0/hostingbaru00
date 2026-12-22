@@ -3,7 +3,7 @@
 
   <!-- HOME -->
   <url>
-    <loc>https://www.tigohost.online/</loc>
+    <loc>https://tigohost.my.id/</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
@@ -11,7 +11,7 @@
 
   <!-- EVENT PAGE (NEW) -->
   <url>
-    <loc>https://www.tigohost.online/Event.html</loc>
+    <loc>https://tigohost.my.id/Event.html</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
@@ -19,28 +19,28 @@
 
   <!-- OLD PAGES -->
   <url>
-    <loc>https://www.tigohost.online/topup-coin/</loc>
+    <loc>https://tigohost.my.id/topup-coin/</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://www.tigohost.online/app.tigohost.html</loc>
+    <loc>https://tigohost.my.id/app.tigohost.html</loc>
     <lastmod>2026-06-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://www.tigohost.online/detailhost.html</loc>
+    <loc>https://tigohost.my.id/detailhost.html</loc>
     <lastmod>2026-06-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://www.tigohost.online/peraturan-peringkat.html</loc>
+    <loc>https://tigohost.my.id/peraturan-peringkat.html</loc>
     <lastmod>2026-06-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -48,42 +48,42 @@
 
   <!-- NEW AGENCY SECTION -->
   <url>
-    <loc>https://www.tigohost.online/PT-AGENCY-TIGOHOST-INDONESIA/</loc>
+    <loc>https://tigohost.my.id/PT-AGENCY-TIGOHOST-INDONESIA/</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://www.tigohost.online/PT-AGENCY-TIGOHOST-INDONESIA/about.html</loc>
+    <loc>https://tigohost.my.id/PT-AGENCY-TIGOHOST-INDONESIA/about.html</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://www.tigohost.online/PT-AGENCY-TIGOHOST-INDONESIA/faq.html</loc>
+    <loc>https://tigohost.my.id/PT-AGENCY-TIGOHOST-INDONESIA/faq.html</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://www.tigohost.online/PT-AGENCY-TIGOHOST-INDONESIA/contact.html</loc>
+    <loc>https://tigohost.my.id/PT-AGENCY-TIGOHOST-INDONESIA/contact.html</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://www.tigohost.online/PT-AGENCY-TIGOHOST-INDONESIA/terms.html</loc>
+    <loc>https://tigohost.my.id/PT-AGENCY-TIGOHOST-INDONESIA/terms.html</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://www.tigohost.online/PT-AGENCY-TIGOHOST-INDONESIA/privacy.html</loc>
+    <loc>https://tigohost.my.id/PT-AGENCY-TIGOHOST-INDONESIA/privacy.html</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
