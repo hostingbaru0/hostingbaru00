@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -440,7 +440,7 @@ button{
 
 
 <div class="header">
-  <img src="back_black.png" class="back-btn" onclick="history.back()">
+  <img src="assets/images/back_black.png" class="back-btn" onclick="history.back()">
 
   <span>Undang VIP</span>
 
@@ -516,7 +516,7 @@ button{
   <div class="desc">
     Undang teman melalui link personal kamu dan bangun jaringan VIP. Setiap pendaftaran yang tervalidasi oleh sistem akan memberikan <b>insentif otomatis</b> ke saldo akun host.
     <br><br>
-    Nilai reward ditentukan berdasarkan sistem evaluasi dan aktivitas pengguna, dengan estimasi bonus antara <b>Rp 300.000 – Rp 1.000.000</b> per referral valid.
+    Nilai reward ditentukan berdasarkan sistem evaluasi dan aktivitas pengguna, dengan estimasi bonus antara <b>Rp 300.000 â€“ Rp 1.000.000</b> per referral valid.
     <br><br>
     Program ini dirancang untuk memberikan apresiasi lebih besar bagi pengguna aktif yang berhasil mengembangkan jaringan undangan secara konsisten.
   </div>
@@ -555,7 +555,7 @@ button{
       text-decoration:underline;
       text-underline-offset:3px;
     ">
-      <img src="customer_service_icon.png" style="width:20px;height:20px;">
+      <img src="assets/images/customer_service_icon.png" style="width:20px;height:20px;">
       Layanan Pelanggan
     </div>
   </div>
@@ -601,7 +601,7 @@ if (!loginRaw || loginRaw === "null") {
 
 const login = JSON.parse(loginRaw);
 
-/* 🔥 ONLY USE USERID (WAJIB) */
+/* ðŸ”¥ ONLY USE USERID (WAJIB) */
 const userId = login.userId;
 
 if (!userId) {
@@ -725,7 +725,7 @@ window.generateLink = async function(){
 
   generatedCode = makeCode();
 
-  /* 🔥 FIX URL CLEAN */
+  /* ðŸ”¥ FIX URL CLEAN */
 generatedLink = new URL(
   "/New_agency/register.html?ref=" + generatedCode,
   window.location.origin
@@ -794,7 +794,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||

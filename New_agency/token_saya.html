@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -122,7 +122,7 @@ body{
 <div class="header" style="position:relative; display:flex; align-items:center; justify-content:space-between;">
 
   <!-- kiri -->
- <img src="back_black.png" style="width:22px;height:22px;cursor:pointer;" onclick="history.back()">
+ <img src="assets/images/back_black.png" style="width:22px;height:22px;cursor:pointer;" onclick="history.back()">
 
   <!-- tengah (dipaksa center) -->
   <div style="
@@ -138,10 +138,10 @@ body{
   <!-- kanan -->
   <div style="display:flex; align-items:center; gap:8px;">
     <div style="display:flex;align-items:center;gap:0px;">
-  <img src="token_wrap.png" style="width:25px;height:25px;">
+  <img src="assets/images/token_wrap.png" style="width:25px;height:25px;">
   <span id="coinValue">0</span>
 </div>
-    <img src="order-history.png" style="width:25px;height:25px;">
+    <img src="assets/images/order-history.png" style="width:25px;height:25px;">
   </div>
 
 </div>
@@ -152,20 +152,20 @@ body{
 
   <div class="card">
     <div class="token-value">160</div>
-    <img src="tokens_1.png">
+    <img src="assets/images/tokens_1.png">
     <div class="price">Rp 28.000</div>
   </div>
 
   <div class="card">
     <div class="token-value">350</div>
-    <img src="tokens_2.png">
+    <img src="assets/images/tokens_2.png">
     <div class="price">Rp 56.000</div>
   </div>
 
   <div class="card">
     <div class="token-value">880</div>
         <div class="discount">10% OFF</div>
-    <img src="tokens_3.png">
+    <img src="assets/images/tokens_3.png">
     <div class="price">Rp 139.000</div>
 
   </div>
@@ -173,7 +173,7 @@ body{
   <div class="card">
     <div class="token-value">1880</div>
         <div class="discount">15% OFF</div>
-    <img src="tokens_4.png">
+    <img src="assets/images/tokens_4.png">
     <div class="price">Rp 179.000</div>
 
   </div>
@@ -181,14 +181,14 @@ body{
   <div class="card">
     <div class="token-value">4600</div>
         <div class="discount">20% OFF</div>
-    <img src="tokens_5.png">
+    <img src="assets/images/tokens_5.png">
     <div class="price">Rp 696.000</div>
   </div>
 
   <div class="card">
     <div class="token-value">10000</div>
         <div class="discount">25% OFF</div>
-    <img src="tokens_6.png">
+    <img src="assets/images/tokens_6.png">
     <div class="price">Rp 1.392.000</div>
 
   </div>
@@ -228,7 +228,7 @@ body{
       text-decoration:underline;
       text-underline-offset:3px;
     ">
-      <img src="customer_service_icon.png" style="width:20px;height:20px;">
+      <img src="assets/images/customer_service_icon.png" style="width:20px;height:20px;">
       Layanan Pelanggan
     </div>
   </div>
@@ -306,7 +306,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||

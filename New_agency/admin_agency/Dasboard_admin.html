@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -259,7 +259,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 id="adminFoto"
 class="avatar"
 src="agencywwwlogo.png"
-onerror="this.src='agencylogo.png'">
+onerror="this.src='assets/images/agencylogo.png'">
 
 <div>
 <div
@@ -614,7 +614,7 @@ document.addEventListener("click", (e) => {
 
     if (!box) return;
 
-    // 🔥 TOGGLE LOGIC
+    // ðŸ”¥ TOGGLE LOGIC
     if (box.style.display === "block") {
       box.style.display = "none";
     } else {
@@ -937,7 +937,7 @@ setText("tanggal", admin.tanggalBergabung || "-");
 
 const foto = document.getElementById("adminFoto");
 if (foto) {
-  foto.src = admin.profil || "agencylogo.png";
+  foto.src = admin.profil || "assets/images/agencylogo.png";
 }
 
 /* ================= LOGOUT ================= */

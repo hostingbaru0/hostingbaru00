@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -166,7 +166,7 @@ input:checked + .slider:before {
 
 <!-- HEADER -->
 <div class="header">
-  <img src="back_white.png" class="back" onclick="history.back()">
+  <img src="assets/images/back_white.png" class="back" onclick="history.back()">
   Setelan Obrolan
 </div>
 
@@ -178,7 +178,7 @@ input:checked + .slider:before {
 
   <div class="price-box">
     <div class="price-pill">
-      10.5 <img src="token.png" width="16"> /menit
+      10.5 <img src="assets/images/token.png" width="16"> /menit
     </div>
   </div>
 
@@ -242,27 +242,27 @@ input:checked + .slider:before {
   <table class="table">
     <tr>
       <td>Lv1</td>
-      <td>7.5 <img src="token.png" width="14"> /menit</td>
+      <td>7.5 <img src="assets/images/token.png" width="14"> /menit</td>
     </tr>
 
     <tr>
       <td>Lv2</td>
-      <td>9 <img src="token.png" width="14"> /menit</td>
+      <td>9 <img src="assets/images/token.png" width="14"> /menit</td>
     </tr>
 
     <tr>
       <td>Lv3</td>
-      <td>10.5 <img src="token.png" width="14"> /menit</td>
+      <td>10.5 <img src="assets/images/token.png" width="14"> /menit</td>
     </tr>
 
     <tr>
       <td>Lv4</td>
-      <td>12 <img src="token.png" width="14"> /menit</td>
+      <td>12 <img src="assets/images/token.png" width="14"> /menit</td>
     </tr>
 
     <tr>
       <td>Lv5</td>
-      <td>13.5 <img src="token.png" width="14"> /menit</td>
+      <td>13.5 <img src="assets/images/token.png" width="14"> /menit</td>
     </tr>
   </table>
 </div>
@@ -295,7 +295,7 @@ if (!loginRaw || loginRaw === "null") {
 
 const login = JSON.parse(loginRaw);
 
-/* 🔥 WAJIB USER ID ONLY */
+/* ðŸ”¥ WAJIB USER ID ONLY */
 const userId = login.userId;
 
 if (!userId) {
@@ -363,7 +363,7 @@ loadUser();
 
 /* ================= SETTINGS PER USER (FIX TOTAL) ================= */
 
-/* 🔥 BUKAN GLOBAL LAGI */
+/* ðŸ”¥ BUKAN GLOBAL LAGI */
 const settings = [
   "videoChat",
   "showLocation",
@@ -407,7 +407,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||

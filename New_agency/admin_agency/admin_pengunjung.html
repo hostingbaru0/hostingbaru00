@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -81,7 +81,7 @@ button:active{
 
 <div class="box">
 
-  <h3>📩 Kirim Pengunjung</h3>
+  <h3>ðŸ“© Kirim Pengunjung</h3>
 
 
 <div class="search-box">
@@ -159,7 +159,7 @@ async function loadUsers(){
 
   const select = document.getElementById("userSelect");
 
-  // 🔥 fallback awal (biar tidak kosong)
+  // ðŸ”¥ fallback awal (biar tidak kosong)
   select.innerHTML = `<option>Loading users...</option>`;
 
   try {
@@ -202,29 +202,29 @@ window.sendPengunjung = async function(){
   const status = document.getElementById("status");
 
   if(!userId || !message){
-    status.innerText = "❌ pilih user & isi pesan";
+    status.innerText = "âŒ pilih user & isi pesan";
     return;
   }
 
   try {
 
-    // 🔥 PUSH (bukan set)
+    // ðŸ”¥ PUSH (bukan set)
 const newRef = push(
   ref(db, `fithnerchats/pengunjung/${userId}`)
 );
 
 await set(newRef, {
-  foto: image || "message_see_me_item_icon.png",
+  foto: image || "assets/images/message_see_me_item_icon.png",
   isiChat: message,
   time: Date.now(),
   read: false
 });
 
-    status.innerText = "✅ berhasil dikirim";
+    status.innerText = "âœ… berhasil dikirim";
 
   } catch(err){
     console.log(err);
-    status.innerText = "❌ gagal kirim";
+    status.innerText = "âŒ gagal kirim";
   }
 
 };

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -56,7 +56,7 @@ body{
   margin-left:auto;
   display:flex;
   gap:10px;
-  transform:none; /* ❌ hapus geser aneh */
+  transform:none; /* âŒ hapus geser aneh */
 }
 
 .header-icon{
@@ -408,13 +408,13 @@ font-size: 12px;
 <div class="header-right">
 
 <img 
-  src="msg_icon_friend.png" 
+  src="assets/images/msg_icon_friend.png" 
   class="header-icon"
   onclick="window.location.href='addfrnd.html'"
 >
 
  <img 
-  src="msg_icon_more_dot.png" 
+  src="assets/images/msg_icon_more_dot.png" 
   class="header-icon"
   onclick="toggleMenu()"
 >
@@ -441,30 +441,30 @@ font-size: 12px;
 
   <div class="nav-item" onclick="goNav(this,'home.html','home')">
     <img class="nav-icon"
-         src="destiny_icon_normal.png"
-         data-default="destiny_icon_normal.png"
-         data-active="destiny_icon_selected.png">
+         src="assets/images/destiny_icon_normal.png"
+         data-default="assets/images/destiny_icon_normal.png"
+         data-active="assets/images/destiny_icon_selected.png">
   </div>
 
   <div class="nav-item" onclick="goNav(this,'dunia.html','dunia')">
     <img class="nav-icon"
-         src="match_icon_normal.png"
-         data-default="match_icon_normal.png"
-         data-active="match_icon_selected.png">
+         src="assets/images/match_icon_normal.png"
+         data-default="assets/images/match_icon_normal.png"
+         data-active="assets/images/match_icon_selected.png">
   </div>
 
   <div class="nav-item" onclick="goNav(this,'inbox.html','inbox')">
     <img class="nav-icon"
-         src="msg_icon_normal.png"
-         data-default="msg_icon_normal.png"
-         data-active="msg_icon_selected.png">
+         src="assets/images/msg_icon_normal.png"
+         data-default="assets/images/msg_icon_normal.png"
+         data-active="assets/images/msg_icon_selected.png">
   </div>
 
   <div class="nav-item" onclick="goNav(this,'my_akun.html','saya')">
     <img class="nav-icon"
-         src="mine_icon_normal.png"
-         data-default="mine_icon_normal.png"
-         data-active="mine_icon_selected.png">
+         src="assets/images/mine_icon_normal.png"
+         data-default="assets/images/mine_icon_normal.png"
+         data-active="assets/images/mine_icon_selected.png">
   </div>
 
 </div>
@@ -725,10 +725,10 @@ function renderUsers(){
 const pesanTerakhir = lastMsg
   ? (
       lastMsg.text ||
-      (lastMsg.gift ? "🎁 " + (lastMsg.giftName || "Gift") : null) ||
-      (lastMsg.foto ? "📷 Foto" : null) ||
-      (lastMsg.image ? "📷 Foto" : null) ||
-      (lastMsg.img ? "📷 Foto" : null) ||
+      (lastMsg.gift ? "ðŸŽ " + (lastMsg.giftName || "Gift") : null) ||
+      (lastMsg.foto ? "ðŸ“· Foto" : null) ||
+      (lastMsg.image ? "ðŸ“· Foto" : null) ||
+      (lastMsg.img ? "ðŸ“· Foto" : null) ||
       "Belum ada pesan"
     )
   : "Belum ada pesan";

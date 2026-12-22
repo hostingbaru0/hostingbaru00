@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -466,7 +466,7 @@ class="history-modal"
 
 <div class="credit-left">
 
-<img src="credit.png">
+<img src="assets/images/credit.png">
 
 <div
 class="credit-value"
@@ -688,7 +688,7 @@ function formatSaldoCoin(saldo){
 
   saldo = Number(saldo || 0);
 
-  // 🔥 juta → M
+  // ðŸ”¥ juta â†’ M
   if(saldo >= 1000000){
 
     const juta = saldo / 1000000;
@@ -699,7 +699,7 @@ function formatSaldoCoin(saldo){
 
   }
 
-  // 🔥 credits → DESIMAL
+  // ðŸ”¥ credits â†’ DESIMAL
   const credits = saldo / 171.1;
 
   return credits.toFixed(1);
@@ -982,7 +982,7 @@ text:
 `Penukaran ${selectedCoin} coin berhasil diproses.`,
 read:false,
 time:Date.now(),
-profil:"notifikasi.png"
+profil:"assets/images/notifikasi.png"
 }
 );
 
@@ -1099,14 +1099,14 @@ html += `
 <div class="history-item">
 
   <div class="history-row">
-    <img src="token_wrap.png" class="history-icon">
+    <img src="assets/images/token_wrap.png" class="history-icon">
     <div class="history-text">
       ${Number(item.coin).toLocaleString("id-ID")} Coin
     </div>
   </div>
 
   <div class="history-row">
-    <img src="credit.png" class="history-icon">
+    <img src="assets/images/credit.png" class="history-icon">
     <div class="history-text">
       ${formatSaldoCoin(item.credit)} Credits
     </div>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -296,7 +296,7 @@ let tags = [];
 /* ================= LOAD USER (FIX TOTAL AMAN) ================= */
 async function loadUser() {
 
-  // 🔥 FIX PENTING: langsung ambil 1 node, bukan child()
+  // ðŸ”¥ FIX PENTING: langsung ambil 1 node, bukan child()
   const snap = await get(ref(db, "users2/" + userKey));
 
   if (!snap.exists()) {
@@ -558,7 +558,7 @@ await update(ref(db, "users2/" + userKey), {
   tags
 });
 
-  showNotif_918273645("Berhasil disimpan!", "ic_launcher_circle.png");
+  showNotif_918273645("Berhasil disimpan!", "assets/images/ic_launcher_circle.png");
   location.href = "my_akun.html";
 
 };
@@ -576,7 +576,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||

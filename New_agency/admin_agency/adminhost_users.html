@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -187,7 +187,7 @@ body{
 
 .popup99status_box{
   width:90%;
-  max-width:500px;   /* 🔥 lebih lebar */
+  max-width:500px;   /* ðŸ”¥ lebih lebar */
   background:#fff;
   border-radius:14px;
   padding:20px;
@@ -200,7 +200,7 @@ body{
   font-size:16px;
 }
 
-/* 🔥 INPUT LEBIH BESAR */
+/* ðŸ”¥ INPUT LEBIH BESAR */
 #popup99status_input{
   width:90%;
   padding:14px;
@@ -211,7 +211,7 @@ body{
   min-height:45px;
 }
 
-/* 🔥 tombol lebih enak */
+/* ðŸ”¥ tombol lebih enak */
 .popup99status_btns{
   display:flex;
   justify-content:space-between;
@@ -617,11 +617,11 @@ div.id = "card-" + id;
   <button onclick="setStatus('${id}','tolak')">Tolak</button>
   <button onclick="setStatus('${id}','banned')">Banned</button>
   <button onclick="setStatus('${id}','suspend')">Suspend</button>
-  <button class="btn-catatan327"onclick="catatanPembayaran('${id}')">📝 Catatan</button>
+  <button class="btn-catatan327"onclick="catatanPembayaran('${id}')">ðŸ“ Catatan</button>
 
   <button onclick="setSudah('${id}')">Sudah</button>
   <button onclick="setSukses('${id}')">Sukses</button>
-  <button class="btn-terima327"onclick="terimaData('${id}')">✅ Terima</button>
+  <button class="btn-terima327"onclick="terimaData('${id}')">âœ… Terima</button>
 
   <button style="background:#e74c3c;color:#fff;" onclick="deleteUser('${id}')">
     Hapus Data
@@ -831,50 +831,50 @@ window.terimaData = async function(userId){
     : "-";
 
 const text =
-`🎉 *PENDAFTARAN HOST BERHASIL DISETUJUI*
+`ðŸŽ‰ *PENDAFTARAN HOST BERHASIL DISETUJUI*
 
 Halo *${u.nama || "-"}*,
 
 Selamat! Pendaftaran Anda sebagai *Host PT AGENCY TIGOHOST INDONESIA* telah berhasil diverifikasi dan *DITERIMA*.
 
-━━━━━━━━━━━━━━━━━━
-📋 *DATA PENDAFTARAN*
-━━━━━━━━━━━━━━━━━━
+â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”
+ðŸ“‹ *DATA PENDAFTARAN*
+â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”
 
-👤 *Nama D/B*
+ðŸ‘¤ *Nama D/B*
 ${u.nama || "-"}
 
-📧 *Email Aktif*
+ðŸ“§ *Email Aktif*
 ${u.email || "-"}
 
-🆔 *Nama Akun Aplikasi*
+ðŸ†” *Nama Akun Aplikasi*
 ${u.nama || "-"}
 _(Nama dapat diubah melalui aplikasi)_
 
-📱 *WhatsApp*
+ðŸ“± *WhatsApp*
 ${u.wa || "-"}
 
-🏦 *Bank / E-Wallet*
+ðŸ¦ *Bank / E-Wallet*
 ${u.bank || "-"}
 
-💳 *Nama Rekening*
+ðŸ’³ *Nama Rekening*
 ${u.namaRek || "-"}
 
-🔢 *Nomor Rekening*
+ðŸ”¢ *Nomor Rekening*
 ${u.noRek || "-"}
 
-🎙️ *Nama Host*
+ðŸŽ™ï¸ *Nama Host*
 ${u.nama || "-"}
 
-📲 *Aplikasi*
+ðŸ“² *Aplikasi*
 ${u.appName || "-"}
 
-📅 *Tanggal Pendaftaran*
+ðŸ“… *Tanggal Pendaftaran*
 ${tanggal}
 
-━━━━━━━━━━━━━━━━━━
-⚠️ *PENTING*
-━━━━━━━━━━━━━━━━━━
+â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”
+âš ï¸ *PENTING*
+â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”
 
 Mohon periksa kembali seluruh data di atas.
 
@@ -883,7 +883,7 @@ Apabila terdapat kesalahan data, silakan segera hubungi Admin sebelum proses akt
 Terima kasih telah bergabung bersama
 *PT AGENCY TIGOHOST INDONESIA*.
 
-Semoga sukses dan selamat bergabung! 🚀`;
+Semoga sukses dan selamat bergabung! ðŸš€`;
 
 
 
@@ -913,13 +913,13 @@ window.salinAkun = async function(userId){
 `Baik Kak, mohon untuk tetap melakukan aktivitas pada akun host agar terhindar dari risiko banned pada akun tersebut.
 Silakan gunakan tautan di bawah ini untuk login:
 
-🔗 *Link Login* : https://www.tigohost.my.id/New_agency/Login.html
+ðŸ”— *Link Login* : https://www.tigohost.my.id/New_agency/Login.html
 
-📧 *Email* : ${email}
+ðŸ“§ *Email* : ${email}
 
-🔑 *Password* : ${password}
+ðŸ”‘ *Password* : ${password}
 
-⚠️ *Penting* : Demi keamanan, mohon untuk tidak membagikan informasi akun (email dan password) kepada pihak lain dalam kondisi apa pun.
+âš ï¸ *Penting* : Demi keamanan, mohon untuk tidak membagikan informasi akun (email dan password) kepada pihak lain dalam kondisi apa pun.
 
 Silakan untuk mengubah password akun host anda.
 
@@ -1018,7 +1018,7 @@ window.setStatus = async function(userId, status){
     waktu
   });
 
-  // 🔥 INI YANG KURANG (WAJIB TAMBAH)
+  // ðŸ”¥ INI YANG KURANG (WAJIB TAMBAH)
   await set(ref(db, "users2/" + userId + "/status"), status);
 
   // ================= NOTIFIKASI =================
@@ -1034,7 +1034,7 @@ window.setStatus = async function(userId, status){
   await push(ref(db, "fithnerchats/notifikasi"), {
     userId: userId,        
     text: notifText + " (" + alasan + ")",
-    profil: "ic_launcher_circle.png",
+    profil: "assets/images/ic_launcher_circle.png",
     read: false,
     status: status,
     time: Date.now()
@@ -1126,7 +1126,7 @@ window.show99PopupStatus = function(defaultValue = ""){
     const ok = document.getElementById("popup99status_ok");
     const cancel = document.getElementById("popup99status_cancel");
 
-    input.value = defaultValue;   // 🔥 isi otomatis sesuai status
+    input.value = defaultValue;   // ðŸ”¥ isi otomatis sesuai status
     overlay.style.display = "flex";
 
     ok.onclick = () => {

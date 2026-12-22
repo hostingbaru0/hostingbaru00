@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -70,7 +70,7 @@ body{
   justify-content:center;
   align-items:center;
 
-  background:url('global_map.png') no-repeat center;
+  background:url('assets/images/global_map.png') no-repeat center;
   background-size:contain;
 }
 
@@ -346,7 +346,7 @@ body{
 <!-- SALDO HEADER -->
 <div class="saldo-header">
 <div class="saldo-box">
-  <img src="score_icon_wrap.png" class="saldo-icon">
+  <img src="assets/images/score_icon_wrap.png" class="saldo-icon">
   <span id="saldoHostPopup3">0.0</span>
 </div>
 
@@ -356,7 +356,7 @@ body{
      onclick="window.location.href='Log_panggilan.html'">
 
   <img
-    src="match_his_icon.png"
+    src="assets/images/match_his_icon.png"
     style="width:22px;cursor:pointer;"
   >
 
@@ -400,13 +400,13 @@ body{
 <!-- HISTORY -->
 <div id="historyPopup">
   <div class="history-header">
-    <span onclick="closeHistory()">← Back</span>
+    <span onclick="closeHistory()">â† Back</span>
     <span>History Panggilan</span>
     <div style="width:20px;"></div>
   </div>
 
   <div class="history-body">
-    <img src="page_empty_icon.png" style="width:60px;">
+    <img src="assets/images/page_empty_icon.png" style="width:60px;">
     <p style="color:#aaa;">Tidak ada history panggilan</p>
   </div>
 </div>
@@ -421,36 +421,36 @@ body{
        data-page="home.html"
        onclick="goNav(this,'home.html')">
     <img class="nav-icon"
-         src="destiny_icon_normal.png"
-         data-default="destiny_icon_normal.png"
-         data-active="destiny_icon_selected.png">
+         src="assets/images/destiny_icon_normal.png"
+         data-default="assets/images/destiny_icon_normal.png"
+         data-active="assets/images/destiny_icon_selected.png">
   </div>
 
   <div class="nav-item"
        data-page="dunia.html"
        onclick="goNav(this,'dunia.html')">
     <img class="nav-icon"
-         src="match_icon_normal.png"
-         data-default="match_icon_normal.png"
-         data-active="match_icon_selected.png">
+         src="assets/images/match_icon_normal.png"
+         data-default="assets/images/match_icon_normal.png"
+         data-active="assets/images/match_icon_selected.png">
   </div>
 
   <div class="nav-item"
        data-page="inbox.html"
        onclick="goNav(this,'inbox.html')">
     <img class="nav-icon"
-         src="msg_icon_normal.png"
-         data-default="msg_icon_normal.png"
-         data-active="msg_icon_selected.png">
+         src="assets/images/msg_icon_normal.png"
+         data-default="assets/images/msg_icon_normal.png"
+         data-active="assets/images/msg_icon_selected.png">
   </div>
 
   <div class="nav-item"
        data-page="my_akun.html"
        onclick="goNav(this,'my_akun.html')">
     <img class="nav-icon"
-         src="mine_icon_normal.png"
-         data-default="mine_icon_normal.png"
-         data-active="mine_icon_selected.png">
+         src="assets/images/mine_icon_normal.png"
+         data-default="assets/images/mine_icon_normal.png"
+         data-active="assets/images/mine_icon_selected.png">
   </div>
 
 </div>
@@ -600,7 +600,7 @@ let currentUser = null;
 async function getCurrentUser() {
   try {
 
-    // 🔥 FIX: langsung ambil berdasarkan userId
+    // ðŸ”¥ FIX: langsung ambil berdasarkan userId
     const snap = await get(ref(db, "users2/" + login.userId));
 
     if (!snap.exists()) return null;
@@ -632,7 +632,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 function formatSaldoCoin(saldo){
   saldo = Number(saldo || 0);
 
-  // 🔥 juta → M
+  // ðŸ”¥ juta â†’ M
   if (saldo >= 1000000) {
     const juta = saldo / 1000000;
 
@@ -641,7 +641,7 @@ function formatSaldoCoin(saldo){
       : juta.toFixed(1) + "M";
   }
 
-  // 🔥 kecil → credits (DESIMAL, bukan bulat)
+  // ðŸ”¥ kecil â†’ credits (DESIMAL, bukan bulat)
   const credits = saldo / 171.1;
 
   return credits.toFixed(1);
@@ -812,7 +812,7 @@ function autoScroll() {
 // lebih smooth dari setInterval
 function loop() {
     autoScroll();
-    updateScale(); // 🔥 PENTING: langsung update tiap frame
+    updateScale(); // ðŸ”¥ PENTING: langsung update tiap frame
     requestAnimationFrame(loop);
 }
 
@@ -823,7 +823,7 @@ function loop() {
 
   await loadFotoGlobal();
 
-  // 🔥 tunggu layout benar-benar jadi
+  // ðŸ”¥ tunggu layout benar-benar jadi
   await new Promise(r => requestAnimationFrame(r));
   await new Promise(r => requestAnimationFrame(r));
 
@@ -832,7 +832,7 @@ function loop() {
   loadingScreen.classList.add("hide");
   setTimeout(()=>loadingScreen.remove(),400);
 
-  // 🔥 BARU START LOOP DI SINI
+  // ðŸ”¥ BARU START LOOP DI SINI
   loop();
 
 })();
@@ -959,7 +959,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||

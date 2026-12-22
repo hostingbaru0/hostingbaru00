@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -698,13 +698,13 @@ body{
 
 <div class="header">
 
-  <img src="back_black.png" class="header-back" onclick="history.back()">
+  <img src="assets/images/back_black.png" class="header-back" onclick="history.back()">
 
   <div id="chatHeader" class="header-title">
     Chat
   </div>
 
- <img src="msg_icon_more_dot.png"
+ <img src="assets/images/msg_icon_more_dot.png"
        class="header-right"
        onclick="toggleMenu()">
 
@@ -721,7 +721,7 @@ body{
 <div class="input-box">
   <input id="msgInput" placeholder="">
   <button onclick="sendMsg()" class="send-btn">
-  <img src="send_im_msg_icon.png" alt="Kirim">
+  <img src="assets/images/send_im_msg_icon.png" alt="Kirim">
 </button>
 </div>
 
@@ -729,13 +729,13 @@ body{
 <div class="bottom-icons">
 
 <img
-  src="chat_icon_emoji.png"
+  src="assets/images/chat_icon_emoji.png"
   class="bottom-icon"
   id="emojiBtn">
 
-<img src="im_image.png" class="bottom-icon" onclick="chooseImage()">
+<img src="assets/images/im_image.png" class="bottom-icon" onclick="chooseImage()">
 
-<img src="im_gift_select.png" class="bottom-icon" onclick="openGift()" style="cursor:pointer;">
+<img src="assets/images/im_gift_select.png" class="bottom-icon" onclick="openGift()" style="cursor:pointer;">
 </div>
 <div id="giftSheet" class="gift-sheet">
 
@@ -750,7 +750,7 @@ body{
   <div class="gift-token-box">
 
     <img
-      src="token_wrap.png"
+      src="assets/images/token_wrap.png"
       class="gift-footer-icon"
       alt="Icon"
     >
@@ -769,7 +769,7 @@ body{
 
 <div id="giftNotif" class="gift-notif">
   <div class="gift-notif-box">
-    <img src="ic_launcher.png">
+    <img src="assets/images/ic_launcher.png">
     <span>Gift berhasil dikirim</span>
   </div>
 </div>
@@ -1085,7 +1085,7 @@ if(msg.gift){
       </div>
 
       <div class="gift-chat-price">
-        🪙 ${msg.giftPrice}
+        ðŸª™ ${msg.giftPrice}
       </div>
     </div>
   `;
@@ -1322,13 +1322,13 @@ async function loadGift(){
   let data;
 
   if(!snap.exists()){
-    // 🔥 AUTO DUMMY 20 DATA
+    // ðŸ”¥ AUTO DUMMY 20 DATA
     data = {};
     for(let i=1;i<=20;i++){
       data["gift"+i] = {
         name: "Gift " + i,
         price: (i * 50).toString(),
-        img: "gift.png",
+        img: "assets/images/gift.png",
         role: "Gift"
       };
     }
@@ -1364,7 +1364,7 @@ div.innerHTML = `
   </div>
 
   <div class="gift-price">
-    <img src="token_wrap.png" class="tokengamgam">
+    <img src="assets/images/token_wrap.png" class="tokengamgam">
     <span>${g.price}</span>
   </div>
 `;
@@ -1480,7 +1480,7 @@ const receiverId =
   }
 
   if (!targetKey) {
-    console.log("❌ Receiver tidak ditemukan:", receiverId);
+    console.log("âŒ Receiver tidak ditemukan:", receiverId);
     return;
   }
 
@@ -1494,7 +1494,7 @@ const receiverId =
     saldo: Number(targetData.saldo || 0) + masuk
   });
 
-  console.log("✅ SALDO MASUK:", masuk);
+  console.log("âœ… SALDO MASUK:", masuk);
 
   Giftpopup89Toast(
 "Gift berhasil Coin berkurang"
@@ -1560,7 +1560,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||

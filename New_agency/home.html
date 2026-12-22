@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -606,8 +606,8 @@ margin-top:-5px;
 <div class="tab">Pesta</div>
 </div>
 
-<div class="filter" onclick="showToast('tidak dapat memilih negara saat ini', 'flag_other_country.png')">
-  <img src="country_filter_icon.png" class="filter-icon">
+<div class="filter" onclick="showToast('tidak dapat memilih negara saat ini', 'assets/images/flag_other_country.png')">
+  <img src="assets/images/country_filter_icon.png" class="filter-icon">
 </div>
 </div>
 
@@ -711,33 +711,33 @@ margin-top:-5px;
   <div class="nav-item"
        onclick="goNav(this,'home.html')">
     <img class="nav-icon"
-         src="destiny_icon_normal.png"
-         data-default="destiny_icon_normal.png"
-         data-active="destiny_icon_selected.png">
+         src="assets/images/destiny_icon_normal.png"
+         data-default="assets/images/destiny_icon_normal.png"
+         data-active="assets/images/destiny_icon_selected.png">
   </div>
 
   <div class="nav-item"
        onclick="goNav(this,'dunia.html')">
     <img class="nav-icon"
-         src="match_icon_normal.png"
-         data-default="match_icon_normal.png"
-         data-active="match_icon_selected.png">
+         src="assets/images/match_icon_normal.png"
+         data-default="assets/images/match_icon_normal.png"
+         data-active="assets/images/match_icon_selected.png">
   </div>
 
   <div class="nav-item"
        onclick="goNav(this,'inbox.html')">
     <img class="nav-icon"
-         src="msg_icon_normal.png"
-         data-default="msg_icon_normal.png"
-         data-active="msg_icon_selected.png">
+         src="assets/images/msg_icon_normal.png"
+         data-default="assets/images/msg_icon_normal.png"
+         data-active="assets/images/msg_icon_selected.png">
   </div>
 
   <div class="nav-item"
        onclick="goNav(this,'my_akun.html')">
     <img class="nav-icon"
-         src="mine_icon_normal.png"
-         data-default="mine_icon_normal.png"
-         data-active="mine_icon_selected.png">
+         src="assets/images/mine_icon_normal.png"
+         data-default="assets/images/mine_icon_normal.png"
+         data-active="assets/images/mine_icon_selected.png">
   </div>
 
 </div>
@@ -1058,7 +1058,7 @@ users.forEach((item) => {
 
       <div class="country">
         <img
-          src="${user.negaraLogo || 'indonesialogo.png'}"
+          src="${user.negaraLogo || 'assets/images/indonesialogo.png'}"
           class="flag"
           loading="lazy"
         >
@@ -1084,8 +1084,8 @@ users.forEach((item) => {
   <img
     src="${
       user.online
-        ? 'destiny_icon_video_call.png'
-        : 'destiny_icon_msg_chat.png'
+        ? 'assets/images/destiny_icon_video_call.png'
+        : 'assets/images/destiny_icon_msg_chat.png'
     }"
     class="chat-icon"
     loading="lazy"
@@ -1137,7 +1137,7 @@ window.showToast = (text, icon = "logo.png") => {
 document.querySelectorAll(".tab").forEach(el => {
   if (el.textContent.trim() === "Pesta") {
     el.addEventListener("click", () => {
-      showToast("Menu pesta belum tersedia untuk anda", "match_locked_icon.png");
+      showToast("Menu pesta belum tersedia untuk anda", "assets/images/match_locked_icon.png");
     });
   }
 });
@@ -1181,7 +1181,7 @@ const logData = {
   negara: negara,
   level: level,
 
-  logo: "destiny_icon_video_call.png",
+  logo: "assets/images/destiny_icon_video_call.png",
   status: "Panggilan Dibatalkan",
   waktu: new Date().toLocaleString("id-ID"),
 
@@ -1216,7 +1216,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -293,7 +293,7 @@ Penarikan Credits
   <h2 id="saldoText">Rp 0</h2>
 
   <span class="credit-info">
-    *100 Credits ≈ IDR 17.11K
+    *100 Credits â‰ˆ IDR 17.11K
   </span>
 </div>
 
@@ -307,15 +307,15 @@ Penarikan Credits
 
     <div class="options">
       <div class="option">
-        <img src="bca.png"> BCA
+        <img src="assets/images/bca.png"> BCA
       </div>
 
       <div class="option">
-        <img src="bri.png"> BRI
+        <img src="assets/images/bri.png"> BRI
       </div>
 
       <div class="option">
-        <img src="bank-bni-logo-png.png"> BNI
+        <img src="assets/images/bank-bni-logo-png.png"> BNI
       </div>
 
       <div class="option">
@@ -323,15 +323,15 @@ Penarikan Credits
       </div>
 
       <div class="option">
-        <img src="dana.png"> DANA
+        <img src="assets/images/dana.png"> DANA
       </div>
 
       <div class="option">
-        <img src="ovo.png"> OVO
+        <img src="assets/images/ovo.png"> OVO
       </div>
 
       <div class="option">
-        <img src="gopay.png"> GOPAY
+        <img src="assets/images/gopay.png"> GOPAY
       </div>
 
       <div class="option">
@@ -417,7 +417,7 @@ Ajukan Withdraw
       text-decoration:underline;
       text-underline-offset:3px;
     ">
-      <img src="customer_service_icon.png" style="width:20px;height:20px;">
+      <img src="assets/images/customer_service_icon.png" style="width:20px;height:20px;">
       Layanan Pelanggan
     </div>
   </div>
@@ -425,7 +425,7 @@ Ajukan Withdraw
 
 
   <div class="footer-text">
-    © 2026 Tigo.app System. All Rights Reserved.
+    Â© 2026 Tigo.app System. All Rights Reserved.
   </div>
 
 </footer>
@@ -558,7 +558,7 @@ async function loadUser(){
 
 try{
 
-/* 🔥 FIX: langsung ambil user ini saja */
+/* ðŸ”¥ FIX: langsung ambil user ini saja */
 const snap =
 await get(ref(db,"users2/" + login.userId));
 
@@ -720,7 +720,7 @@ ref(db, `fithnerchats/notifikasi/${notifUserId}/withdraw`),
 {
 text,
 time: Date.now(),
-profil: "ic_launcher_circle.png",
+profil: "assets/images/ic_launcher_circle.png",
 read: false,
 nominalIDR: nominal,
 nominalUSD,
@@ -802,7 +802,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||

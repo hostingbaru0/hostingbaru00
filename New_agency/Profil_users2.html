@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -564,11 +564,11 @@ font-size:12px;
 <div class="top-bar">
 
 <div class="back-btn" onclick="history.back()">
-❮
+â®
 </div>
 
 <div class="menu-wrapper">
-  <div class="menu-btn" onclick="toggleMenu()">⋯</div>
+  <div class="menu-btn" onclick="toggleMenu()">â‹¯</div>
 
   <div id="menuDropdown" class="menu-dropdown hidden">
 <div class="menu-item" onclick="handleMenu('report')">Laporkan</div>
@@ -617,7 +617,7 @@ Lv
 
 
 <span class="verified-badge">
-  <img src="verifikasi.png">
+  <img src="assets/images/verifikasi.png">
   Diverifikasi
 </span>
 
@@ -647,7 +647,7 @@ Indonesia
 </div>
 
 <div class="filter-btn">
-  <img src="adduser.png" alt="Filter">
+  <img src="assets/images/adduser.png" alt="Filter">
 </div>
 
 </div>
@@ -668,8 +668,8 @@ class="hashtags">
 <div id="giftGrid" class="gift-grid"></div>
 
 
-<button class="message-btn" onclick="showToast('Aktifkan akun terlebih dahulu', 'ic_launcher_small.png')">
-  <img src="call_message_type_video.png" class="message-icon">
+<button class="message-btn" onclick="showToast('Aktifkan akun terlebih dahulu', 'assets/images/ic_launcher_small.png')">
+  <img src="assets/images/call_message_type_video.png" class="message-icon">
   <span class="message-text">Mulai Gratis</span>
 </button>
 
@@ -827,7 +827,7 @@ slider.addEventListener("scroll",()=>{
 });
 
 /* TOAST */
-window.showToast = (text, icon = "ic_launcher_small.png") => {
+window.showToast = (text, icon = "assets/images/ic_launcher_small.png") => {
   const toast = document.getElementById("toast");
   const toastText = document.getElementById("toastText");
   const toastIcon = document.querySelector(".toast-icon");
@@ -858,17 +858,17 @@ window.handleMenu = (type) => {
   document.getElementById("menuDropdown").classList.add("hidden");
 
   if(type === "report"){
-    showToast("User dilaporkan", "ic_launcher_small.png");
+    showToast("User dilaporkan", "assets/images/ic_launcher_small.png");
   }
 
   if(type === "block"){
-    showToast("Ditambahkan ke daftar hitam", "ic_launcher_small.png");
+    showToast("Ditambahkan ke daftar hitam", "assets/images/ic_launcher_small.png");
   }
 };
 
 
 
-window.showToast = (text, icon = "ic_launcher_small.png") => {
+window.showToast = (text, icon = "assets/images/ic_launcher_small.png") => {
   const toast = document.getElementById("toast");
   const toastText = document.getElementById("toastText");
   const toastIcon = document.querySelector(".toast-icon");
@@ -900,7 +900,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||
@@ -959,7 +959,7 @@ updateLastActive("Profil_users_2");
 
 </script>
 <div id="toast" class="toast hidden">
-  <img src="ic_launcher_small.png" class="toast-icon">
+  <img src="assets/images/ic_launcher_small.png" class="toast-icon">
   <span id="toastText"></span>
 </div>
 </body>

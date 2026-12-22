@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -266,7 +266,7 @@ video{
   width:85%;
   max-width:320px;
 
-  /* 🔥 INI PENTING BIAR TOUCH TIDAK BLOCK */
+  /* ðŸ”¥ INI PENTING BIAR TOUCH TIDAK BLOCK */
   pointer-events:auto;
   position:relative;
 }
@@ -284,7 +284,7 @@ video{
   font-weight:600;
   cursor:pointer;
 
-  width:100%;   /* 🔥 biar gampang diklik di HP */
+  width:100%;   /* ðŸ”¥ biar gampang diklik di HP */
   margin-top:10px;
 }
 
@@ -343,7 +343,7 @@ video{
 .loading{
   position:fixed;
   inset:0;
-  background:url("ic_launcher_background.png") center/cover no-repeat;
+  background:url("assets/images/ic_launcher_background.png") center/cover no-repeat;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -724,7 +724,7 @@ to{
 
 <div id="giftNotif" class="gift-notif">
   <div class="gift-notif-box">
-    <img src="ic_launcher.png">
+    <img src="assets/images/ic_launcher.png">
     <span>
       Anda tidak dapat memberikan gift saat ini
     </span>
@@ -746,7 +746,7 @@ to{
 
    <button onclick="location.href='Verifikasi.html'">Pergi Verifikasi</button>
 
-    <!-- 🔥 BUTTON BARU -->
+    <!-- ðŸ”¥ BUTTON BARU -->
 <button id="maybeBtn" type="button">
   Mungkin nanti
 </button>
@@ -772,7 +772,7 @@ to{
 <div class="top-bar">
 
   <div class="top-left">
-    <img src="credit.png">
+    <img src="assets/images/credit.png">
     <span id="saldoToken">Rp 0</span>
   </div>
 
@@ -812,7 +812,7 @@ to{
 
     <div class="call-user-row">
       <img id="negaraLogoUser"
-           src="indonesialogo.png"
+           src="assets/images/indonesialogo.png"
            class="call-user-flag">
 
       <span id="negaraUser">
@@ -833,7 +833,7 @@ to{
 
   <!-- RIGHT GIFT -->
   <div class="top-right" onclick="openGift()" style="cursor:pointer;">
-    <img src="game_room_gift_func_icon.png" alt="gift">
+    <img src="assets/images/game_room_gift_func_icon.png" alt="gift">
   </div>
 
 </div>
@@ -955,7 +955,7 @@ updateLastActive("Panggilan_video");
 const params = new URLSearchParams(window.location.search);
 const targetUserId = params.get("id");
 
-// 🔥 Jika masuk dari Users (ada ?id=...), sembunyikan tombol Skip
+// ðŸ”¥ Jika masuk dari Users (ada ?id=...), sembunyikan tombol Skip
 const skipBtn = document.querySelector(".bottom-right");
 
 if (targetUserId && skipBtn) {
@@ -977,7 +977,7 @@ async function loadTargetUser() {
     const level = `Level ${user.level ?? 0}`;
     const foto = user.foto?.[0] || "default-profile.png";
     const negaraLogo =
-      user.negaraLogo || "indonesialogo.png";
+      user.negaraLogo || "assets/images/indonesialogo.png";
 
     const fotoEl =
       document.getElementById("fotoUser");
@@ -1037,7 +1037,7 @@ async function getCurrentUser() {
 function formatSaldoCoin(saldo){
   saldo = Number(saldo || 0);
 
-  // 🔥 juta → M
+  // ðŸ”¥ juta â†’ M
   if (saldo >= 1000000) {
     const juta = saldo / 1000000;
 
@@ -1046,7 +1046,7 @@ function formatSaldoCoin(saldo){
       : juta.toFixed(1) + "M";
   }
 
-  // 🔥 kecil → credits (DESIMAL, bukan bulat)
+  // ðŸ”¥ kecil â†’ credits (DESIMAL, bukan bulat)
   const credits = saldo / 171.1;
 
   return credits.toFixed(1);
@@ -1114,13 +1114,13 @@ async function loadGift(){
   let data;
 
   if(!snap.exists()){
-    // 🔥 AUTO DUMMY 20 DATA
+    // ðŸ”¥ AUTO DUMMY 20 DATA
     data = {};
     for(let i=1;i<=20;i++){
       data["gift"+i] = {
         name: "Gift " + i,
         price: (i * 50).toString(),
-        img: "gift.png",
+        img: "assets/images/gift.png",
         role: "Gift"
       };
     }
@@ -1155,7 +1155,7 @@ div.innerHTML = `
     ${g.name || "Gift"}
   </div>
   <div class="gift-price">
-    <img src="token_wrap.png" class="tokengamgam">
+    <img src="assets/images/token_wrap.png" class="tokengamgam">
     <span>${g.price}</span>
   </div>
 `;
@@ -1258,12 +1258,12 @@ window.skipCall = async function () {
         const user = snap.val();
 
 const logData = {
-  userId: login.userId, // 🔥 PENTING
+  userId: login.userId, // ðŸ”¥ PENTING
 
   nama: user.nama || "Unknown",
   waktu: new Date().toLocaleString("id-ID"),
   status: "Panggilan dibatalkan",
-  logo: "destiny_icon_video_call.png",
+  logo: "assets/images/destiny_icon_video_call.png",
   profil: user.profil || ""
 };
 

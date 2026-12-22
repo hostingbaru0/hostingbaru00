@@ -1,4 +1,4 @@
-
+﻿
 
 
 <!DOCTYPE html>
@@ -260,7 +260,7 @@ rel="stylesheet">
 
       <div class="left">
         <img
-  src="bind_google_icon.png"
+  src="assets/images/bind_google_icon.png"
   style="
     width:20px;
     height:20px;
@@ -272,7 +272,7 @@ rel="stylesheet">
       </div>
 
 <img
-  src="third_acoount_bound_iocn.png"
+  src="assets/images/third_acoount_bound_iocn.png"
   class="arrow-img"
   alt="">
 
@@ -282,7 +282,7 @@ rel="stylesheet">
 
       <div class="left">
         <img
-  src="agencylogo.png"
+  src="assets/images/agencylogo.png"
   style="
     width:20px;
     height:20px;
@@ -294,7 +294,7 @@ rel="stylesheet">
       </div>
 
 <img
-  src="third_acoount_bound_iocn.png"
+  src="assets/images/third_acoount_bound_iocn.png"
   class="arrow-img"
   alt="">
 
@@ -484,8 +484,8 @@ await push(ref(db, `fithnerchats/customer_service/${userId}`), {
   text: `Kamu telah mengajukan penghapusan akun. Pastikan permintaan tersebut benar-benar dilakukan oleh Anda. Jika Anda merasa ini bukan Anda, silakan segera beritahu kami agar kami dapat membatalkan permintaan tersebut.`,
   nama: userData.nama || "User",
   time: Date.now(),
-  from: "system",      // ✅ tetap untuk kompatibilitas lama
-  sender: "system",    // ✅ untuk render chat kamu yang baru
+  from: "system",      // âœ… tetap untuk kompatibilitas lama
+  sender: "system",    // âœ… untuk render chat kamu yang baru
   type: "hapus_akun",
   read: false,
   readAdmin: false,
@@ -591,7 +591,7 @@ function showToast(message, type = "success") {
 
     <div style="text-align:center">
 
-      <img src="ic_launcher_circle.png"
+      <img src="assets/images/ic_launcher_circle.png"
      style="
      width:45px;
      height:45px;
@@ -616,7 +616,7 @@ function showToast(message, type = "success") {
         <br><br>
 
         Proses penghapusan akun membutuhkan
-        waktu sekitar <b>2–3 minggu</b>
+        waktu sekitar <b>2â€“3 minggu</b>
         untuk menghapus verifikasi data, keamanan yang masih aktif.
 
         <br><br>
@@ -676,7 +676,7 @@ function showToast(message, type = "success") {
 
 
 <div id="toast" class="toast">
-  <img src="ic_launcher_circle.png" class="toast-logo">
+  <img src="assets/images/ic_launcher_circle.png" class="toast-logo">
   <div id="toastText" class="toast-text"></div>
 </div>
 

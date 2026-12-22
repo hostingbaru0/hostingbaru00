@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
   <title>Login</title>
@@ -252,11 +252,11 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
   </select>
 
   <input id="regNegara" value="Indonesia">
-  <input id="regNegaraLogo" value="indonesialogo.png">
+  <input id="regNegaraLogo" value="assets/images/indonesialogo.png">
 
   <input id="regLevel" value="0">
   <input id="regLevelLogo"
-         value="user_level_0_icon.png">
+         value="assets/images/user_level_0_icon.png">
 
 <h4>Gift User</h4>
 
@@ -302,7 +302,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         onclick="
           document.getElementById('giftPicker').style.display='none'
         ">
-        ✕
+        âœ•
       </button>
     </div>
 
@@ -475,7 +475,7 @@ window.openAccount = async function(){
 
     list.innerHTML = "";
 
-    // 🔥 Ambil semua user dulu
+    // ðŸ”¥ Ambil semua user dulu
     const users = [];
 
     snap.forEach(child=>{
@@ -485,7 +485,7 @@ window.openAccount = async function(){
       });
     });
 
-    // 🔥 Laki-laki di atas
+    // ðŸ”¥ Laki-laki di atas
     users.sort((a,b)=>{
 
       const aLaki =
@@ -500,7 +500,7 @@ window.openAccount = async function(){
       return 0;
     });
 
-    // 🔥 Baru render
+    // ðŸ”¥ Baru render
     users.forEach(d=>{
 
       const foto =

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -231,7 +231,7 @@ td{
     <!-- HEADER -->
     <div class="header">
       <h2>Saldo & Riwayat Penarikan</h2>
-      <img src="match_his_icon.png"
+      <img src="assets/images/match_his_icon.png"
      style="width:24px;height:24px;cursor:pointer;"
      onclick="window.location.href='catatan_pembayaran.html'">
     </div>
@@ -241,7 +241,7 @@ td{
 
       <div class="row">
         <div class="row-left">
-          <img src="score_icon_wrap.png">
+          <img src="assets/images/score_icon_wrap.png">
           <b>Saldo Host:</b>
         </div>
         <span id="saldo">Rp 0</span>
@@ -255,13 +255,13 @@ td{
 
         <div style="display:flex; align-items:center;">
           <span id="saldoCoin">0</span>
-          <span id="coinConversion">≈IDR 0</span>
+          <span id="coinConversion">â‰ˆIDR 0</span>
         </div>
       </div>
 
       <div class="row">
         <div class="row-left">
-          <img src="certification_award_icon_0_female.png" style="width:30px;height:30px;">
+          <img src="assets/images/certification_award_icon_0_female.png" style="width:30px;height:30px;">
           <b>Jumlah Tagihan:</b>
         </div>
         <span id="jumlahTagihan">Rp 0</span>
@@ -284,28 +284,28 @@ td{
   <div class="menu-item"
        onclick="window.location.href='Akun_uang_tunai.html'">
     <span class="menu-left">
-      <img src="mine_rucksack_icon.png">
+      <img src="assets/images/mine_rucksack_icon.png">
       Akun Uang Tunai
     </span>
-    <span class="arrow">›</span>
+    <span class="arrow">â€º</span>
   </div>
 
   <div class="menu-item"
        onclick="window.location.href='catatan_pembayaran.html'">
     <span class="menu-left">
-      <img src="match_his_icon.png">
+      <img src="assets/images/match_his_icon.png">
       Catatan Pembayaran
     </span>
-    <span class="arrow">›</span>
+    <span class="arrow">â€º</span>
   </div>
 
   <div class="menu-item"
        onclick="window.location.href='tukar_token.html'">
     <span class="menu-left">
-      <img src="reset_rtc_icon.png">
+      <img src="assets/images/reset_rtc_icon.png">
       Menukarkan
     </span>
-    <span class="arrow">›</span>
+    <span class="arrow">â€º</span>
   </div>
 
 </div>
@@ -405,7 +405,7 @@ function formatRupiah(angka){
 function formatSaldoCoin(saldo){
   saldo = Number(saldo || 0);
 
-  // 🔥 juta → M
+  // ðŸ”¥ juta â†’ M
   if (saldo >= 1000000) {
     const juta = saldo / 1000000;
 
@@ -414,7 +414,7 @@ function formatSaldoCoin(saldo){
       : juta.toFixed(1) + "M";
   }
 
-  // 🔥 kecil → credits (DESIMAL, bukan bulat)
+  // ðŸ”¥ kecil â†’ credits (DESIMAL, bukan bulat)
   const credits = saldo / 171.1;
 
   return credits.toFixed(1);
@@ -426,7 +426,7 @@ function formatSaldoCoin(saldo){
 async function loadData() {
   try {
 
-    // 🔥 ambil user langsung berdasarkan userId (WAJIB)
+    // ðŸ”¥ ambil user langsung berdasarkan userId (WAJIB)
     const userId = login.userId;
 
     const snap = await get(ref(db, "users2/" + userId));
@@ -472,7 +472,7 @@ async function loadData() {
     const convEl = document.getElementById("coinConversion");
     if (convEl) {
       convEl.innerText =
-        "≈ IDR " + saldoRupiah.toLocaleString("id-ID");
+        "â‰ˆ IDR " + saldoRupiah.toLocaleString("id-ID");
     }
 
   } catch (err) {
@@ -488,7 +488,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||

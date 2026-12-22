@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -400,7 +400,7 @@ body{
 
 <div class="header">
 
-  <img src="back_black.png" class="header-back" onclick="history.back()">
+  <img src="assets/images/back_black.png" class="header-back" onclick="history.back()">
 
   <div id="chatHeader" class="header-title">
     Chat
@@ -427,12 +427,12 @@ body{
 "></div>
 
 <div class="input-box">
-     <img src="im_image.png"
+     <img src="assets/images/im_image.png"
      class="bottom-icon"
      onclick="pickUserImage()">
   <input id="msgInput" placeholder="">
   <button id="sendBtn" class="send-btn">
-  <img src="send_im_msg_icon.png" alt="Kirim">
+  <img src="assets/images/send_im_msg_icon.png" alt="Kirim">
 </button>
 </div>
 
@@ -798,7 +798,7 @@ else if (pesanId === "customer_service") {
 
   const csUserId = encodeEmail(loginUser?.email || "");
 
-  // 🔥 INI WAJIB
+  // ðŸ”¥ INI WAJIB
   historyRef = ref(
     db,
     `fithnerchats/customer_service/${csUserId}`
@@ -936,13 +936,13 @@ const render = async () => {
 
       const indo = msg.text || "";
 
-      // 🔥 ONLY STATUS AKUN YANG TRANSLATE
+      // ðŸ”¥ ONLY STATUS AKUN YANG TRANSLATE
       const isStatus = statusMsgs.includes(msg);
       const eng = isStatus ? await translateToEnglish(indo) : "";
 
       row.innerHTML = `
         <img class="chat-avatar"
-             src="${msg.profil || 'ic_launcher_circle.png'}">
+             src="${msg.profil || 'assets/images/ic_launcher_circle.png'}">
 
         <div class="msg left notif">
 
@@ -1033,7 +1033,7 @@ const queueRef = ref(
   let lastQueueNotice = null;
 
   // =========================
-  // 🔥 RESTORE SAAT RELOAD
+  // ðŸ”¥ RESTORE SAAT RELOAD
   // =========================
   const saved = localStorage.getItem("lastQueueNotice");
   if (saved) {
@@ -1042,7 +1042,7 @@ const queueRef = ref(
   }
 
   // =========================
-  // 🔥 REALTIME LISTENER
+  // ðŸ”¥ REALTIME LISTENER
   // =========================
 onValue(queueRef, (snap) => {
 
@@ -1064,7 +1064,7 @@ onValue(queueRef, (snap) => {
 
     showQueueNoticeFromFirebase(latest);
 
-    // 🔥 SIMPAN BIAR TIDAK HILANG SAAT RELOAD
+    // ðŸ”¥ SIMPAN BIAR TIDAK HILANG SAAT RELOAD
     localStorage.setItem("lastQueueNotice", JSON.stringify(latest));
 
   } else {
@@ -1085,7 +1085,7 @@ let systemMsgs = [];
 
 
   // =========================
-  // 💬 CHAT CS
+  // ðŸ’¬ CHAT CS
   // =========================
   snap.forEach(child => {
     const data = child.val();
@@ -1213,7 +1213,7 @@ if (isSystem && msg.type === "hapus_akun") {
     <div class="msg system-box">
 
       <div class="msg-en">
-        ⚠️ ${eng}
+        âš ï¸ ${eng}
       </div>
 
       <div class="msg-divider"></div>
@@ -1390,7 +1390,7 @@ else if (pesanId === "pengunjung") {
 
       row.innerHTML = `
         <img class="chat-avatar"
-             src="${d.foto || 'message_see_me_item_icon.png'}">
+             src="${d.foto || 'assets/images/message_see_me_item_icon.png'}">
 
         <div class="msg left">
           ${d.isiChat || ""}
@@ -1438,7 +1438,7 @@ let csMenuTimeout = null;
 
 function showCSMenu() {
 if (csMenuHiddenBySend) return;
-  // kalau sudah ada → jangan bikin lagi
+  // kalau sudah ada â†’ jangan bikin lagi
   if (document.getElementById("cs_root_box_9182")) {
     return;
   }
@@ -1452,37 +1452,37 @@ if (csMenuHiddenBySend) return;
     </div>
 
     <div class="cs_item_9182" onclick="selectCS('Cara Verifikasi')">
-      <img src="cert_failed_wrong_avatar.png" class="cs_icon_9182">
+      <img src="assets/images/cert_failed_wrong_avatar.png" class="cs_icon_9182">
       <div class="cs_text_9182">Cara Verifikasi</div>
       <div class="cs_arrow_9182">></div>
     </div>
 
     <div class="cs_item_9182" onclick="selectCS('Video')">
-      <img src="im_video_call.png" class="cs_icon_9182">
+      <img src="assets/images/im_video_call.png" class="cs_icon_9182">
       <div class="cs_text_9182">Video</div>
       <div class="cs_arrow_9182">></div>
     </div>
 
     <div class="cs_item_9182" onclick="selectCS('undangan')">
-      <img src="im_red_pack_not_open_bg.png" class="cs_icon_9182">
+      <img src="assets/images/im_red_pack_not_open_bg.png" class="cs_icon_9182">
       <div class="cs_text_9182">Undang</div>
       <div class="cs_arrow_9182">></div>
     </div>
 
     <div class="cs_item_9182" onclick="selectCS('Kas Keluar')">
-      <img src="credit.png" class="cs_icon_9182">
+      <img src="assets/images/credit.png" class="cs_icon_9182">
       <div class="cs_text_9182">Kas Keluar</div>
       <div class="cs_arrow_9182">></div>
     </div>
 
     <div class="cs_item_9182" onclick="selectCS('Tentang Aplikasi')">
-      <img src="chat_icon_send_failure.png" class="cs_icon_9182">
+      <img src="assets/images/chat_icon_send_failure.png" class="cs_icon_9182">
       <div class="cs_text_9182">Tentang Aplikasi</div>
       <div class="cs_arrow_9182">></div>
     </div>
 
     <div class="cs_item_9182" onclick="selectCS('Kesalahan Aplikasi')">
-      <img src="video_report_icon.png" class="cs_icon_9182">
+      <img src="assets/images/video_report_icon.png" class="cs_icon_9182">
       <div class="cs_text_9182">Kesalahan Aplikasi</div>
       <div class="cs_arrow_9182">></div>
     </div>
@@ -1509,7 +1509,7 @@ async function sendMsg() {
   const text = input.value.trim();
   if (!text) return;
 
-  // 🔥 pakai email sebagai ID utama
+  // ðŸ”¥ pakai email sebagai ID utama
   const loginUserId = encodeEmail(loginUser?.email);
 
   try {
@@ -1702,7 +1702,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||
@@ -1888,7 +1888,7 @@ function showQueueNoticeFromFirebase(data){
     </div>
   `;
 
-  // 🔥 INI YANG HILANG SEBELUMNYA
+  // ðŸ”¥ INI YANG HILANG SEBELUMNYA
 chatBox.style.scrollBehavior = "auto";
 chatBox.scrollTop = chatBox.scrollHeight;
 }

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 
@@ -128,7 +128,7 @@ button {
   font-weight: bold;
   cursor: pointer;
 
-  display: flex;            /* 🔥 ini wajib */
+  display: flex;            /* ðŸ”¥ ini wajib */
   align-items: center;      /* sejajar vertikal */
   justify-content: center;  /* tengah horizontal */
   gap: 8px;                 /* jarak icon & teks */
@@ -160,7 +160,7 @@ button .icon {
 .social button {
   display: flex;
   align-items: center;
-  justify-content: center; /* 🔥 ini kunci utama */
+  justify-content: center; /* ðŸ”¥ ini kunci utama */
   gap: 10px;
   padding: 14px 20px;
   text-align: center;
@@ -222,7 +222,7 @@ button .icon {
 
 .agree-box {
   display: flex;
-  align-items: center;   /* 🔥 ubah dari flex-start */
+  align-items: center;   /* ðŸ”¥ ubah dari flex-start */
   gap: 6px;              /* kecilkan jarak */
   cursor: pointer;
   line-height: 1.2;
@@ -236,7 +236,7 @@ button .icon {
   border-radius: 4px;
   position: relative;
   flex-shrink: 0;
-  margin-top: 0;         /* 🔥 penting: hapus ini */
+  margin-top: 0;         /* ðŸ”¥ penting: hapus ini */
 }
 
 /* text rapikan */
@@ -311,7 +311,7 @@ button .icon {
   bottom: 45px;
 }
 
-/* 🔥 INI BAGIAN PENTING */
+/* ðŸ”¥ INI BAGIAN PENTING */
 .notif-inner {
   display: flex;
   align-items: center;
@@ -397,7 +397,7 @@ button .icon {
     <input id="password" type="password" placeholder="Password">
 
    <button onclick="login()">
-  <img src="agencylogo.png" class="icon">
+  <img src="assets/images/agencylogo.png" class="icon">
   Masuk
 </button>
 
@@ -413,22 +413,22 @@ button .icon {
 <div class="social">
 
   <button class="fb">
-    <img src="login_icon_facebook.png" class="icon">
+    <img src="assets/images/login_icon_facebook.png" class="icon">
     Masuk dengan Facebook
   </button>
 
   <button class="google">
-    <img src="login_icon_google.png" class="icon">
+    <img src="assets/images/login_icon_google.png" class="icon">
     Masuk dengan Google
   </button>
 
   <button class="email">
-    <img src="login_icon_email.png" class="icon">
+    <img src="assets/images/login_icon_email.png" class="icon">
     Masuk dengan Email
   </button>
 
   <button class="twitter">
-    <img src="login_icon_twitter.png" class="icon">
+    <img src="assets/images/login_icon_twitter.png" class="icon">
     Masuk dengan Twitter
   </button>
 
@@ -539,7 +539,7 @@ window.login = async function () {
 
 if (found) {
 
-  /* 🔥 SESSION */
+  /* ðŸ”¥ SESSION */
   localStorage.setItem("user", JSON.stringify({
     userId: foundKey,
     email: found.email,
@@ -554,7 +554,7 @@ if (found) {
   setTimeout(() => {
     toast.style.opacity = "0";
 
-    // 🔥 CEK STATUS AKUN
+    // ðŸ”¥ CEK STATUS AKUN
     if (statusData.status === "banned" || statusData.status === "suspend") {
       window.location.href = "status_akun.html";
     } else {
@@ -635,19 +635,19 @@ window.logToasFb = function(icon, message) {
 // =======================
 
 document.querySelector(".fb").addEventListener("click", () => {
-  logToasFb("login_icon_facebook.png", "Login Facebook tidak tersedia untuk host");
+  logToasFb("assets/images/login_icon_facebook.png", "Login Facebook tidak tersedia untuk host");
 });
 
 document.querySelector(".google").addEventListener("click", () => {
-  logToasFb("login_icon_google.png", "Login Google tidak tersedia untuk host");
+  logToasFb("assets/images/login_icon_google.png", "Login Google tidak tersedia untuk host");
 });
 
 document.querySelector(".email").addEventListener("click", () => {
-  logToasFb("login_icon_email.png", "Login Email belum aktif");
+  logToasFb("assets/images/login_icon_email.png", "Login Email belum aktif");
 });
 
 document.querySelector(".twitter").addEventListener("click", () => {
-  logToasFb("login_icon_twitter.png", "Login Twitter tidak tersedia untuk host");
+  logToasFb("assets/images/login_icon_twitter.png", "Login Twitter tidak tersedia untuk host");
 });
 </script>
 
@@ -682,7 +682,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 
-/* ❌ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
+/* âŒ BLOCK ZOOM KEYBOARD (Ctrl + / - / 0) */
 document.addEventListener("keydown", function (e) {
   if (
     (e.ctrlKey && e.key === "+") ||
@@ -715,7 +715,7 @@ if ("serviceWorker" in navigator) {
       .then((reg) => {
         console.log("SW registered:", reg.scope);
 
-        // 🔥 CEK UPDATE
+        // ðŸ”¥ CEK UPDATE
         reg.addEventListener("updatefound", () => {
           const newWorker = reg.installing;
 
@@ -724,10 +724,10 @@ if ("serviceWorker" in navigator) {
               newWorker.state === "installed" &&
               navigator.serviceWorker.controller
             ) {
-              // 🔥 paksa aktif SW baru
+              // ðŸ”¥ paksa aktif SW baru
               newWorker.postMessage("SKIP_WAITING");
 
-              // 🔥 reload biar versi baru tampil
+              // ðŸ”¥ reload biar versi baru tampil
               window.location.reload();
             }
           });
