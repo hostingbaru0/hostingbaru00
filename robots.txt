@@ -1,5 +1,19 @@
-
 User-agent: *
 Allow: /
+
+Disallow: /site/ADMIN_TOPUP/
+Disallow: /site/edit_profil.html
+Disallow: /site/profil_saya.html
+Disallow: /site/History_topup_saya.html
+Disallow: /site/riwayat_bonus.html
+Disallow: /site/isi_saldo_topup.html
+Disallow: /site/checkout.html
+Disallow: /site/Checkout_game.html
+Disallow: /site/Checkout_game_mobile.html
+Disallow: /site/Halaman_Pembayaran.html
+Disallow: /site/Menu_pembayaran_mobile.html
+Disallow: /site/notifikasi.html
+Disallow: /site/status-users.html
+Disallow: /site/dumy.html
 
 Sitemap: https://tigohost.my.id/sitemap.xml
